@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oil Shock Thesis — Perplexity Stock Pitch Competition 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.1.0/dist/chartjs-plugin-annotation.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;scroll-behavior:smooth;scroll-padding-top:64px}
+body{min-height:100dvh;line-height:1.6;font-family:'Source Sans 3','Source Sans Pro',system-ui,sans-serif;color:#1A1A1A;background:#FAFAF7}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;background:none;border:none;font:inherit;color:inherit}
+table{border-collapse:collapse;width:100%}
+
+:root{
+  --bg:#FAFAF7;--card:#FFFFFF;--surface:#F2F0EB;
+  --border:#E5E2DB;--border-strong:#D0CDC5;
+  --accent:#B8360E;--accent-dark:#8B2A0B;
+  --green:#1B4D3E;--green-light:#2A7A5E;
+  --red:#9E2B25;--red-light:#C03830;
+  --navy:#2C5F8A;--sand:#C4956A;
+  --text:#1A1A1A;--text-secondary:#5C5C5C;--text-muted:#8A8A8A;
+  --max-w:1080px;
+  --serif:'Playfair Display',Georgia,'Times New Roman',serif;
+  --sans:'Source Sans 3','Source Sans Pro',system-ui,sans-serif;
+}
+
+/* === NAV === */
+.nav{position:fixed;top:0;left:0;right:0;height:56px;background:#FFFFFF;border-bottom:1px solid var(--border);z-index:100;display:flex;align-items:center;padding:0 24px}
+.nav-inner{max-width:var(--max-w);margin:0 auto;width:100%;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--text);letter-spacing:0.5px}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{font-size:12px;font-weight:600;letter-spacing:1.5px;color:var(--text-secondary);text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:var(--accent)}
+.nav-ticker{display:flex;align-items:center;gap:8px;font-size:13px;font-variant-numeric:tabular-nums}
+.nav-ticker .label{font-size:11px;color:var(--text-muted);font-weight:600;letter-spacing:1px}
+.nav-ticker .price{color:var(--text);font-weight:700}
+.nav-ticker .change{color:var(--red);font-weight:600;font-size:12px}
+
+/* === SECTIONS === */
+.section{padding:48px 24px;max-width:var(--max-w);margin:0 auto}
+.section-label{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:2px;color:var(--accent);margin-bottom:12px;text-transform:uppercase}
+.section-title{font-family:var(--serif);font-size:clamp(26px,3.2vw,38px);font-weight:700;color:var(--text);margin-bottom:8px;line-height:1.25}
+.section-subtitle{font-size:16px;color:var(--text-secondary);max-width:680px;line-height:1.7;margin-bottom:28px}
+
+/* === HERO === */
+.hero{padding:120px 24px 48px;max-width:var(--max-w);margin:0 auto}
+.hero-dateline{font-size:13px;font-weight:600;color:var(--text-muted);letter-spacing:0.5px;margin-bottom:20px}
+.hero-title{font-family:var(--serif);font-size:clamp(36px,5.5vw,60px);font-weight:900;line-height:1.1;margin-bottom:20px;color:var(--text)}
+.hero-title .accent{color:var(--accent)}
+.hero-sub{font-size:18px;color:var(--text-secondary);max-width:680px;line-height:1.7;margin-bottom:36px}
+
+.exec-summary{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--accent);padding:24px 28px;max-width:720px;margin-bottom:40px}
+.exec-summary .label{font-size:10px;font-weight:700;letter-spacing:2px;color:var(--accent);margin-bottom:8px;text-transform:uppercase}
+.exec-summary .text{font-size:15px;color:var(--text);line-height:1.7;font-variant-numeric:tabular-nums}
+.exec-summary .text .long{color:var(--green);font-weight:700}
+.exec-summary .text .short{color:var(--red);font-weight:700}
+.exec-summary .metrics{display:flex;gap:28px;margin-top:12px;flex-wrap:wrap}
+.exec-summary .metric{font-size:14px;color:var(--text-secondary)}
+.exec-summary .metric strong{color:var(--text);font-weight:700}
+
+/* Stat cards */
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:880px}
+.stat-card{background:var(--card);border:1px solid var(--border);padding:20px;text-align:left}
+.stat-card .label{font-size:10px;font-weight:600;letter-spacing:1.5px;color:var(--text-muted);margin-bottom:8px;text-transform:uppercase}
+.stat-card .value{font-family:var(--sans);font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2;color:var(--text)}
+.stat-card .sub{font-size:12px;color:var(--text-muted);margin-top:4px;font-variant-numeric:tabular-nums}
+.stat-card.accent .value{color:var(--accent)}
+.stat-card.green .value{color:var(--green)}
+.stat-card.red .value{color:var(--red)}
+
+/* === THESIS === */
+.thesis-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:56px;align-items:start}
+.thesis-text p{font-size:16px;color:var(--text-secondary);line-height:1.8;margin-bottom:20px;max-width:560px}
+.thesis-text p .hl{color:var(--accent);font-weight:600}
+.thesis-points{display:flex;flex-direction:column;gap:16px}
+.thesis-point{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--border)}
+.thesis-point:last-child{border-bottom:none}
+.thesis-point .num{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--accent);min-width:28px;line-height:1.2}
+.thesis-point .content{flex:1}
+.thesis-point .title{font-size:15px;font-weight:700;color:var(--text);margin-bottom:4px}
+.thesis-point .desc{font-size:14px;color:var(--text-secondary);line-height:1.6}
+
+/* === TIMELINE === */
+.timeline{position:relative;padding-left:40px;max-width:720px}
+.timeline::before{content:'';position:absolute;left:15px;top:4px;bottom:0;width:1px;background:var(--border-strong)}
+.timeline-item{position:relative;padding-bottom:36px}
+.timeline-item:last-child{padding-bottom:0}
+.timeline-item .dot{position:absolute;left:-33px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+.timeline-item .date{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:1px;margin-bottom:4px;text-transform:uppercase}
+.timeline-item .tl-title{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--text);margin-bottom:6px}
+.timeline-item .desc{font-size:15px;color:var(--text-secondary);line-height:1.7;max-width:600px}
+.timeline-item .impact{font-size:13px;color:var(--text-muted);margin-top:6px;font-style:italic}
+
+/* === CHARTS === */
+.chart-container{background:var(--card);border:1px solid var(--border);padding:24px;margin-bottom:32px;position:relative}
+.chart-container canvas{width:100%!important;height:400px!important}
+.chart-title{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--text);margin-bottom:4px}
+.chart-subtitle{font-size:14px;color:var(--text-muted);margin-bottom:16px}
+
+#supplyChart{height:340px!important}
+#donutChart{height:320px!important;width:280px!important}
+
+/* === HEATMAP === */
+.heatmap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-bottom:48px}
+.heatmap-card{background:var(--card);border:1px solid var(--border);padding:16px;text-align:center}
+.heatmap-card .ticker{font-size:16px;font-weight:700;color:var(--text);margin-bottom:2px}
+.heatmap-card .name{font-size:10px;color:var(--text-muted);letter-spacing:0.5px;margin-bottom:10px;text-transform:uppercase}
+.heatmap-card .corr{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;margin-bottom:4px}
+.heatmap-card .ytd{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+
+/* === MODEL === */
+.model-components{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:40px}
+.model-comp{background:var(--card);border:1px solid var(--border);padding:16px;text-align:center}
+.model-comp .name{font-size:12px;font-weight:700;color:var(--text);margin-bottom:4px}
+.model-comp .desc{font-size:11px;color:var(--text-muted);line-height:1.4}
+.scenario-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:32px}
+.scenario-card{background:var(--card);border:1px solid var(--border);padding:28px}
+.scenario-card .scenario-label{font-size:10px;font-weight:700;letter-spacing:2px;margin-bottom:8px;text-transform:uppercase}
+.scenario-card.bull .scenario-label{color:var(--green)}
+.scenario-card.base .scenario-label{color:var(--navy)}
+.scenario-card.bear .scenario-label{color:var(--red)}
+.scenario-card .scenario-price{font-family:var(--serif);font-size:36px;font-weight:900;font-variant-numeric:tabular-nums;margin-bottom:4px}
+.scenario-card.bull .scenario-price{color:var(--green)}
+.scenario-card.base .scenario-price{color:var(--navy)}
+.scenario-card.bear .scenario-price{color:var(--red)}
+.scenario-card .scenario-prob{font-size:13px;color:var(--text-muted);margin-bottom:12px}
+.scenario-card .scenario-desc{font-size:14px;color:var(--text-secondary);line-height:1.7}
+.scenario-card .scenario-assumption{font-size:12px;color:var(--text-muted);margin-top:8px;font-style:italic}
+
+/* === PICKS === */
+.portfolio-table-wrap{overflow-x:auto;margin-bottom:24px}
+.portfolio-table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.portfolio-table thead th{font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--text-muted);text-align:left;padding:12px 16px;border-bottom:2px solid var(--border-strong);background:var(--surface);white-space:nowrap;text-transform:uppercase}
+.portfolio-table tbody td{padding:12px 16px;border-bottom:1px solid var(--border);color:var(--text)}
+.portfolio-table tbody tr:nth-child(even){background:var(--surface)}
+.portfolio-table .dir-long{color:var(--green);font-weight:700;font-size:12px;letter-spacing:0.5px}
+.portfolio-table .dir-short{color:var(--red);font-weight:700;font-size:12px;letter-spacing:0.5px}
+.portfolio-badge{display:inline-block;font-size:14px;font-weight:700;color:var(--text);border:1px solid var(--border);padding:10px 24px;margin-bottom:40px;font-variant-numeric:tabular-nums;background:var(--surface)}
+.picks-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.pick-card{background:var(--card);border:1px solid var(--border);padding:28px}
+.pick-card .badge{font-size:10px;font-weight:700;letter-spacing:1.5px;margin-bottom:12px;display:inline-block;text-transform:uppercase}
+.pick-card.long .badge{color:var(--green)}
+.pick-card.short .badge{color:var(--red)}
+.pick-card .ticker-name{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
+.pick-card .ticker-name .ticker{font-family:var(--serif);font-size:28px;font-weight:900;color:var(--text)}
+.pick-card .ticker-name .name{font-size:14px;color:var(--text-muted)}
+.pick-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.pick-metric{text-align:center;padding:8px;background:var(--surface);border:1px solid var(--border)}
+.pick-metric .label{font-size:9px;font-weight:700;letter-spacing:1px;color:var(--text-muted);margin-bottom:2px;text-transform:uppercase}
+.pick-metric .val{font-size:14px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
+.pick-card .thesis{font-size:14px;color:var(--text-secondary);line-height:1.7;margin-bottom:16px}
+.pick-card .target{font-size:15px;font-weight:700;margin-bottom:12px}
+.pick-card.long .target{color:var(--green)}
+.pick-card.short .target{color:var(--red)}
+.pick-card .catalysts{list-style:none;padding:0}
+.pick-card .catalysts li{font-size:13px;color:var(--text-secondary);padding:4px 0;padding-left:16px;position:relative;line-height:1.6}
+.pick-card .catalysts li::before{content:'\203A';position:absolute;left:0;color:var(--accent);font-weight:700;font-size:16px}
+
+/* === RISK === */
+.risk-table-wrap{overflow-x:auto;margin-bottom:40px}
+.risk-table{width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+.risk-table thead th{font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--text-muted);text-align:left;padding:12px 16px;border-bottom:2px solid var(--border-strong);background:var(--surface);white-space:nowrap;text-transform:uppercase}
+.risk-table tbody td{padding:12px 16px;border-bottom:1px solid var(--border);color:var(--text)}
+.risk-table tbody tr:nth-child(even){background:var(--surface)}
+.risk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.risk-card{background:var(--card);border:1px solid var(--border);padding:24px}
+.risk-card .risk-title{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--text);margin-bottom:8px}
+.risk-card .risk-desc{font-size:14px;color:var(--text-secondary);line-height:1.7}
+.risk-card .risk-mitigation{font-size:13px;color:var(--accent);margin-top:10px;font-weight:600}
+
+/* === METHODOLOGY === */
+.method-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.source-list{list-style:none;padding:0}
+.source-list li{font-size:14px;color:var(--text-secondary);padding:10px 0;border-bottom:1px solid var(--border)}
+.source-list li a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+
+/* === FOOTER === */
+.footer{text-align:center;padding:48px 24px;border-top:1px solid var(--border);margin-top:48px;max-width:var(--max-w);margin-left:auto;margin-right:auto}
+.footer .name{font-size:14px;font-weight:500;color:var(--text-muted);margin-bottom:4px}
+.footer .disclaimer{font-size:11px;color:var(--text-muted)}
+
+/* === SUPPLY SECTION STAT CARDS === */
+.supply-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px;max-width:900px}
+
+/* === SEPARATOR === */
+.section-rule{max-width:var(--max-w);margin:0 auto;border:none;border-top:1px solid var(--border);padding:0}
+
+/* === RESPONSIVE === */
+@media(max-width:900px){
+  .supply-stats{grid-template-columns:1fr!important}
+  .stat-grid{grid-template-columns:repeat(2,1fr)}
+  .thesis-grid{grid-template-columns:1fr}
+  .model-components{grid-template-columns:repeat(2,1fr)}
+  .scenario-cards{grid-template-columns:1fr}
+  .picks-grid{grid-template-columns:1fr}
+  .risk-grid{grid-template-columns:1fr}
+  .method-grid{grid-template-columns:1fr}
+  .heatmap-grid{grid-template-columns:repeat(3,1fr)}
+  .nav-links{display:none}
+}
+@media(max-width:600px){
+  .stat-grid{grid-template-columns:1fr 1fr}
+  .heatmap-grid{grid-template-columns:repeat(2,1fr)}
+  .model-components{grid-template-columns:1fr}
+  .hero-title{font-size:32px}
+  .section{padding:36px 16px}
+  .chart-container canvas{height:280px!important}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+<div class="nav-inner">
+  <div class="nav-logo">The Oil Shock Thesis</div>
+  <div class="nav-links">
+    <a href="#thesis" onclick="smoothScroll(event,'#thesis')">Thesis</a>
+    <a href="#timeline" onclick="smoothScroll(event,'#timeline')">Timeline</a>
+    <a href="#crude" onclick="smoothScroll(event,'#crude')">Crude</a>
+    <a href="#supply" onclick="smoothScroll(event,'#supply')">Supply</a>
+    <a href="#sectors" onclick="smoothScroll(event,'#sectors')">Sectors</a>
+    <a href="#model" onclick="smoothScroll(event,'#model')">Model</a>
+    <a href="#picks" onclick="smoothScroll(event,'#picks')">Picks</a>
+    <a href="#risk" onclick="smoothScroll(event,'#risk')">Risk</a>
+  </div>
+  <div class="nav-ticker">
+    <span class="label">WTI</span>
+    <span class="price">$96.80</span>
+    <span class="change">&minus;14.3% today</span>
+  </div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-dateline">April 7, 2026 &middot; Perplexity Stock Pitch Competition</div>
+  <h1 class="hero-title">The <span class="accent">Oil Shock</span> Thesis</h1>
+  <p class="hero-sub">Profiting from the largest energy supply disruption in history. A data-driven framework for navigating the Iran-Hormuz crisis through asymmetric energy longs and airline shorts.</p>
+  
+  <div class="exec-summary">
+    <div class="label">Executive Summary</div>
+    <div class="text"><span class="long">TRADE:</span> Long LNG, XOM, COP | <span class="short">Short JETS</span></div>
+    <div class="metrics">
+      <div class="metric">Expected Return: <strong>+18&ndash;32%</strong></div>
+      <div class="metric">Timeframe: <strong>6&ndash;12 months</strong></div>
+      <div class="metric">Risk/Reward: <strong>1:2.0+</strong></div>
+    </div>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-card accent">
+      <div class="label">WTI Crude</div>
+      <div class="value">$96.80</div>
+      <div class="sub">+67.5% YTD</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">2026 Peak</div>
+      <div class="value">$119.48</div>
+      <div class="sub">March 9, 2026</div>
+    </div>
+    <div class="stat-card green">
+      <div class="label">Energy (XLE) YTD</div>
+      <div class="value">+31.80%</div>
+      <div class="sub">Best sector</div>
+    </div>
+    <div class="stat-card red">
+      <div class="label">Airlines (JETS) YTD</div>
+      <div class="value">&minus;12.40%</div>
+      <div class="sub">Worst sector</div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-rule">
+
+<!-- THESIS -->
+<section class="section" id="thesis">
+  <div class="section-label">Investment Thesis</div>
+  <h2 class="section-title">Structural Oil Supply Deficit Creates Asymmetric Opportunity</h2>
+  <div class="section-subtitle">The convergence of geopolitical disruption and structural underinvestment has created a once-in-a-decade energy trade.</div>
+  
+  <div class="thesis-grid">
+    <div class="thesis-text">
+      <p>The <span class="hl">Strait of Hormuz crisis</span> &mdash; triggered by U.S.-Israel strikes on Iran in late February 2026 &mdash; has removed an estimated <span class="hl">~1 billion barrels</span> of oil from global supply, representing the <span class="hl">largest energy supply disruption in history</span>. WTI crude nearly doubled from $58 in January to a peak of $119.48 on March 9, the steepest YTD rally since 2008.</p>
+      <p>While today&rsquo;s 14.3% crash on Trump&rsquo;s Iran ultimatum introduces volatility, the <span class="hl">structural supply deficit remains unresolved</span>. OPEC+&rsquo;s modest +206 kbd output increase barely scratches the surface of lost supply. Goldman Sachs models a <span class="hl">$135 peak risk scenario</span> if disruptions persist into mid-May, while JPMorgan warns of $150 if Hormuz is fully closed.</p>
+      <p>Our thesis exploits the <span class="hl">asymmetric correlation structure</span> between oil prices and energy vs. transportation equities. Energy producers benefit from elevated margins while airlines face compressed margins from jet fuel cost surges. The 60-day rolling correlations confirm this divergence: <span class="hl">COP at +0.45</span> vs. <span class="hl">JETS at &minus;0.38</span>.</p>
+    </div>
+    <div class="thesis-points">
+      <div class="thesis-point">
+        <div class="num">1</div>
+        <div class="content">
+          <div class="title">Supply Shock Severity</div>
+          <div class="desc">~1B barrels lost since February &mdash; largest disruption ever recorded, exceeding 1990 Gulf War and 2019 Aramco attacks.</div>
+        </div>
+      </div>
+      <div class="thesis-point">
+        <div class="num">2</div>
+        <div class="content">
+          <div class="title">Structural Underinvestment</div>
+          <div class="desc">Global upstream capex still 40% below 2014 peak. Spare capacity concentrated in Saudi Arabia and UAE &mdash; political allies unlikely to flood market.</div>
+        </div>
+      </div>
+      <div class="thesis-point">
+        <div class="num">3</div>
+        <div class="content">
+          <div class="title">Asymmetric Correlations</div>
+          <div class="desc">Energy equities show +0.27 to +0.45 correlation with oil; airlines show &minus;0.26 to &minus;0.38. This divergence creates a natural hedge.</div>
+        </div>
+      </div>
+      <div class="thesis-point">
+        <div class="num">4</div>
+        <div class="content">
+          <div class="title">Analyst Consensus Upside</div>
+          <div class="desc">Goldman ($135 peak risk), JPMorgan ($150 Hormuz closure), EIA ($95+ near-term) all see elevated prices persisting through Q3 2026.</div>
+        </div>
+      </div>
+      <div class="thesis-point">
+        <div class="num">5</div>
+        <div class="content">
+          <div class="title">Favorable Risk/Reward</div>
+          <div class="desc">Portfolio targets +18&ndash;32% blended return over 6&ndash;12 months with defined stops offering 1:2.0+ risk/reward across all positions.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-rule">
+
+<!-- TIMELINE -->
+<section class="section" id="timeline">
+  <div class="section-label">Geopolitical Context</div>
+  <h2 class="section-title">Crisis Timeline: How We Got Here</h2>
+  <div class="section-subtitle">From the Russian invasion through the Iran-Hormuz crisis &mdash; seven events that reshaped global energy markets.</div>
+  
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="dot"></div>
+      <div class="date">Feb 24, 2022</div>
+      <div class="tl-title">Russia Invades Ukraine</div>
+      <div class="desc">Russia&rsquo;s full-scale invasion triggers Western sanctions on Russian energy exports. WTI surges past $100 within days, peaking at $130 in March. European gas crisis begins.</div>
+      <div class="impact">WTI +45% in 6 weeks</div>
+    </div>
+    <div class="timeline-item">
+      <div class="dot"></div>
+      <div class="date">Apr 2023</div>
+      <div class="tl-title">OPEC+ Voluntary Production Cuts</div>
+      <div class="desc">Saudi Arabia leads surprise 1.16 mbd voluntary cut, later extended through 2024. Prices stabilize in $70&ndash;90 range despite demand concerns.</div>
+      <div class="impact">WTI supported at $70+ floor</div>
+    </div>
+    <div class="timeline-item">
+      <div class="dot"></div>
+      <div class="date">Feb 18, 2026</div>
+      <div class="tl-title">Russia-Ukraine Peace Talks Collapse</div>
+      <div class="desc">High-profile peace negotiations in Geneva fail dramatically. Russia escalates military operations, dashing hopes for a sanctions wind-down and energy normalization.</div>
+      <div class="impact">WTI +8% in 48 hours</div>
+    </div>
+    <div class="timeline-item">
+      <div class="dot"></div>
+      <div class="date">Feb 28, 2026</div>
+      <div class="tl-title">U.S.-Israel Joint Strikes on Iran</div>
+      <div class="desc">Coordinated military strikes target Iranian nuclear facilities and IRGC assets. Iran threatens to close the Strait of Hormuz &mdash; the world&rsquo;s most critical oil chokepoint handling 21% of global supply.</div>
+      <div class="impact">WTI +22% in 9 days</div>
+    </div>
+    <div class="timeline-item">
+      <div class="dot"></div>
+      <div class="date">Mar 9, 2026</div>
+      <div class="tl-title">WTI Hits $119.48 &mdash; 2026 Peak</div>
+      <div class="desc">Oil prices spike to the highest level since 2022 as Hormuz shipping insurance costs triple. TD Securities estimates ~1B barrels of cumulative supply loss &mdash; the largest disruption on record.</div>
+      <div class="impact">WTI peak: $119.48</div>
+    </div>
+    <div class="timeline-item">
+      <div class="dot"></div>
+      <div class="date">Apr 1, 2026</div>
+      <div class="tl-title">OPEC+ Raises Output +206 kbd</div>
+      <div class="desc">OPEC+ agrees to increase production by 206,000 barrels per day starting May. Markets view the increase as symbolic &mdash; far below the estimated 4&ndash;6 mbd of disrupted supply.</div>
+      <div class="impact">Modest bearish pressure</div>
+    </div>
+    <div class="timeline-item">
+      <div class="dot"></div>
+      <div class="date">Apr 7, 2026</div>
+      <div class="tl-title">Trump Ultimatum &amp; 14.3% Crash</div>
+      <div class="desc">President Trump issues a 72-hour ultimatum to Iran demanding Hormuz navigation guarantees, threatening &ldquo;all necessary military action.&rdquo; Oil crashes 14.3% as markets price in potential de-escalation &mdash; or catastrophic escalation.</div>
+      <div class="impact">WTI &minus;14.3% intraday</div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-rule">
+
+<!-- OIL PRICE CHART -->
+<section class="section" id="crude">
+  <div class="section-label">Price Analysis</div>
+  <h2 class="section-title">WTI Nearly Doubled in 3 Months &mdash; Steepest Rally Since 2008</h2>
+  <div class="section-subtitle">Weekly WTI closing prices with 50-day and 200-day moving averages. Key geopolitical events annotated on the chart.</div>
+  
+  <div class="chart-container">
+    <canvas id="oilChart"></canvas>
+  </div>
+</section>
+
+<hr class="section-rule">
+
+<!-- SUPPLY DISRUPTION -->
+<section class="section" id="supply">
+  <div class="section-label">Supply Disruption</div>
+  <h2 class="section-title">The Largest Oil Supply Disruption in History</h2>
+  <div class="section-subtitle">Strait of Hormuz closure removed 11.1M bpd from global flows &mdash; IEA, Bloomberg</div>
+  
+  <div class="chart-container" style="padding:28px;max-width:900px">
+    <canvas id="supplyChart"></canvas>
+  </div>
+  
+  <div class="supply-stats">
+    <div class="stat-card accent">
+      <div class="label">Chokepoint</div>
+      <div class="value" style="font-size:24px">20%</div>
+      <div class="sub">of global oil flows through Hormuz</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Emergency Release</div>
+      <div class="value" style="font-size:24px">400M</div>
+      <div class="sub">barrels &mdash; IEA emergency reserve release</div>
+    </div>
+    <div class="stat-card red">
+      <div class="label">Supply Shortfall</div>
+      <div class="value" style="font-size:24px">11.1M</div>
+      <div class="sub">bpd supply lost (Bloomberg)</div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-rule">
+
+<!-- SECTOR ANALYSIS -->
+<section class="section" id="sectors">
+  <div class="section-label">Sector Analysis</div>
+  <h2 class="section-title">Oil-Sector Correlation Heatmap</h2>
+  <div class="section-subtitle">60-day rolling correlations between WTI crude and major ETFs/stocks. Green indicates positive correlation (benefits from oil rally), red indicates negative (hurt by oil rally).</div>
+  
+  <div class="heatmap-grid" id="heatmapGrid"></div>
+  
+  <div class="chart-title">Normalized Performance (Base 100)</div>
+  <div class="chart-subtitle">XLE surged 120% while JETS collapsed 40% &mdash; the biggest sector divergence in a decade</div>
+  <div class="chart-container">
+    <canvas id="sectorChart"></canvas>
+  </div>
+</section>
+
+<hr class="section-rule">
+
+<!-- PREDICTION MODEL -->
+<section class="section" id="model">
+  <div class="section-label">Quantitative Model</div>
+  <h2 class="section-title">Oil Price Prediction: 3-Scenario Framework</h2>
+  <div class="section-subtitle">Ensemble model combining trend extrapolation, volatility regime analysis, mean reversion, and analyst consensus weighting.</div>
+  
+  <div class="model-components">
+    <div class="model-comp">
+      <div class="name">Trend Component</div>
+      <div class="desc">50/200-day MA crossover momentum signal</div>
+    </div>
+    <div class="model-comp">
+      <div class="name">Mean Reversion</div>
+      <div class="desc">Bollinger Band deviation from 20-week mean</div>
+    </div>
+    <div class="model-comp">
+      <div class="name">Volatility Regime</div>
+      <div class="desc">30-day realized volatility classification</div>
+    </div>
+    <div class="model-comp">
+      <div class="name">Analyst Consensus</div>
+      <div class="desc">Goldman, JPMorgan, EIA weighted blend</div>
+    </div>
+    <div class="model-comp">
+      <div class="name">Feature Engineering</div>
+      <div class="desc">RSI, MACD, Bollinger Bands, OBV signals</div>
+    </div>
+  </div>
+  
+  <div class="chart-container">
+    <canvas id="predictionChart"></canvas>
+  </div>
+  
+  <div class="scenario-cards">
+    <div class="scenario-card bull">
+      <div class="scenario-label">Bull Case</div>
+      <div class="scenario-price">$130</div>
+      <div class="scenario-prob">25% probability</div>
+      <div class="scenario-desc">Hormuz disruption extends into Q3, Iranian retaliation escalates, SPR releases insufficient. OPEC+ holds discipline as demand stays resilient.</div>
+      <div class="scenario-assumption">Key assumption: No diplomatic resolution by June 2026</div>
+    </div>
+    <div class="scenario-card base">
+      <div class="scenario-label">Base Case</div>
+      <div class="scenario-price">$85</div>
+      <div class="scenario-prob">50% probability</div>
+      <div class="scenario-desc">Partial de-escalation over 3&ndash;6 months. Hormuz transit resumes with elevated insurance costs. OPEC+ gradually unwinds cuts. Oil settles in $80&ndash;95 range by year-end.</div>
+      <div class="scenario-assumption">Key assumption: Diplomatic progress by mid-May 2026</div>
+    </div>
+    <div class="scenario-card bear">
+      <div class="scenario-label">Bear Case</div>
+      <div class="scenario-price">$65</div>
+      <div class="scenario-prob">25% probability</div>
+      <div class="scenario-desc">Rapid diplomatic resolution, Iran capitulates, Hormuz fully reopens. OPEC+ accelerates output increases. Global recession fears compress demand.</div>
+      <div class="scenario-assumption">Key assumption: Trump ultimatum succeeds within 72 hours</div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-rule">
+
+<!-- STOCK PICKS -->
+<section class="section" id="picks">
+  <div class="section-label">Trade Recommendations</div>
+  <h2 class="section-title">The Portfolio: 3 Longs, 1 Short</h2>
+  <div class="section-subtitle">Position-level detail with entry, target, stop-loss, and risk/reward for each trade.</div>
+  
+  <div style="display:flex;justify-content:center;margin-bottom:32px">
+    <div style="position:relative;width:280px;height:320px">
+      <canvas id="donutChart"></canvas>
+      <div style="position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none">
+        <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--text-muted);text-transform:uppercase">Portfolio</div>
+        <div style="font-size:14px;font-weight:700;color:var(--text)">Allocation</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="portfolio-table-wrap">
+    <table class="portfolio-table">
+      <thead>
+        <tr>
+          <th>#</th><th>Ticker</th><th>Direction</th><th>Entry</th><th>Target</th><th>Stop</th><th>R/R</th><th>Weight</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td style="font-weight:700">LNG</td><td class="dir-long">LONG</td><td>$284</td><td>$340&ndash;370</td><td>$245</td><td>1:2.2</td><td>30%</td></tr>
+        <tr><td>2</td><td style="font-weight:700">XOM</td><td class="dir-long">LONG</td><td>$164</td><td>$185&ndash;210</td><td>$140</td><td>1:1.9</td><td>25%</td></tr>
+        <tr><td>3</td><td style="font-weight:700">COP</td><td class="dir-long">LONG</td><td>$132</td><td>$155&ndash;180</td><td>$110</td><td>1:2.2</td><td>25%</td></tr>
+        <tr><td>4</td><td style="font-weight:700">JETS</td><td class="dir-short">SHORT</td><td>$25</td><td>$19&ndash;22</td><td>$28</td><td>1:2.0</td><td>20%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  <div class="portfolio-badge">Blended Expected Return: +18&ndash;32% over 6&ndash;12 months</div>
+
+  <div class="chart-title" style="margin-top:40px">Fundamental Scorecard</div>
+  <div class="chart-subtitle" style="margin-bottom:16px">Why these picks? Key valuation and correlation metrics compared.</div>
+  <div class="portfolio-table-wrap" style="margin-bottom:32px">
+    <table class="portfolio-table" style="font-size:13px">
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th>LNG</th>
+          <th>XOM</th>
+          <th>COP</th>
+          <th>JETS (Airlines Avg)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="color:var(--text-muted);font-weight:600">FY2026E EPS</td>
+          <td>$19.31</td>
+          <td>$13.74</td>
+          <td>N/A</td>
+          <td>$9.17 (DAL)</td>
+        </tr>
+        <tr>
+          <td style="color:var(--text-muted);font-weight:600">EV/EBITDA</td>
+          <td>6.7x</td>
+          <td>9.1x</td>
+          <td>5.9x</td>
+          <td>~5.5x</td>
+        </tr>
+        <tr>
+          <td style="color:var(--text-muted);font-weight:600">FCF Yield</td>
+          <td>6.0%</td>
+          <td>4.7%</td>
+          <td>6.3%</td>
+          <td>2.8%</td>
+        </tr>
+        <tr>
+          <td style="color:var(--text-muted);font-weight:600">Net Margin</td>
+          <td>34.0%</td>
+          <td>9.2%</td>
+          <td>13.6%</td>
+          <td>6.2%</td>
+        </tr>
+        <tr>
+          <td style="color:var(--text-muted);font-weight:600">Div Yield</td>
+          <td>1.1%</td>
+          <td>3.3%</td>
+          <td>3.4%</td>
+          <td>0%</td>
+        </tr>
+        <tr>
+          <td style="color:var(--text-muted);font-weight:600">Oil Correlation</td>
+          <td style="color:var(--green);font-weight:700">+0.27</td>
+          <td style="color:var(--green);font-weight:700">+0.34</td>
+          <td style="color:var(--green);font-weight:700">+0.45</td>
+          <td style="color:var(--red);font-weight:700">&minus;0.38</td>
+        </tr>
+        <tr style="font-weight:700;font-size:14px">
+          <td style="color:var(--accent);font-weight:700">Verdict</td>
+          <td style="color:var(--green);font-weight:700">Best Value</td>
+          <td style="color:var(--green);font-weight:700">Safest</td>
+          <td style="color:var(--green);font-weight:700">Most Levered</td>
+          <td style="color:var(--red);font-weight:700">Short Target</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="picks-grid">
+    <!-- LNG -->
+    <div class="pick-card long">
+      <div class="badge">LONG</div>
+      <div class="ticker-name"><span class="ticker">LNG</span><span class="name">Cheniere Energy</span></div>
+      <div class="pick-metrics">
+        <div class="pick-metric"><div class="label">Price</div><div class="val">$284.27</div></div>
+        <div class="pick-metric"><div class="label">P/E</div><div class="val">11.79x</div></div>
+        <div class="pick-metric"><div class="label">Mkt Cap</div><div class="val">$61.2B</div></div>
+        <div class="pick-metric"><div class="label">Oil Corr</div><div class="val" style="color:var(--green)">+0.27</div></div>
+        <div class="pick-metric"><div class="label">YTD</div><div class="val" style="color:var(--green)">+43.7%</div></div>
+        <div class="pick-metric"><div class="label">Target</div><div class="val" style="color:var(--accent)">$340&ndash;370</div></div>
+      </div>
+      <div class="thesis">The top U.S. LNG exporter benefits directly from the Hormuz crisis as European and Asian buyers scramble for non-Middle Eastern gas. Long-term contracts provide earnings visibility while spot prices add upside. Trades at just 11.8x P/E &mdash; cheap for a structural energy winner.</div>
+      <div class="target">12-Month Target: $340&ndash;370 (+20&ndash;30% upside)</div>
+      <ul class="catalysts">
+        <li>European gas restocking ahead of winter 2026/27 drives spot LNG premiums higher</li>
+        <li>Sabine Pass Train 6 ramp-up adds 0.7 Bcf/d capacity by mid-2026</li>
+        <li>Potential LNG export expansion approval under energy-security policy push</li>
+      </ul>
+    </div>
+    
+    <!-- XOM -->
+    <div class="pick-card long">
+      <div class="badge">LONG</div>
+      <div class="ticker-name"><span class="ticker">XOM</span><span class="name">Exxon Mobil</span></div>
+      <div class="pick-metrics">
+        <div class="pick-metric"><div class="label">Price</div><div class="val">$163.91</div></div>
+        <div class="pick-metric"><div class="label">P/E</div><div class="val">24.46x</div></div>
+        <div class="pick-metric"><div class="label">Mkt Cap</div><div class="val">$683B</div></div>
+        <div class="pick-metric"><div class="label">Oil Corr</div><div class="val" style="color:var(--green)">+0.34</div></div>
+        <div class="pick-metric"><div class="label">YTD</div><div class="val" style="color:var(--green)">+33.6%</div></div>
+        <div class="pick-metric"><div class="label">Target</div><div class="val" style="color:var(--accent)">$185&ndash;210</div></div>
+      </div>
+      <div class="thesis">The largest Western oil major offers the best combination of upstream leverage, downstream hedging, and Guyana production growth. Pioneer acquisition adds 700K boe/d of low-cost Permian production. Balance sheet is the strongest in a decade.</div>
+      <div class="target">12-Month Target: $185&ndash;210 (+13&ndash;28% upside)</div>
+      <ul class="catalysts">
+        <li>Guyana Phase 3 (Payara) reaches 220K bbl/d plateau in H1 2026</li>
+        <li>Permian synergies from Pioneer deal accelerate &mdash; $2B+ annual savings</li>
+        <li>Potential for special dividend or accelerated buyback at $90+ WTI</li>
+      </ul>
+    </div>
+    
+    <!-- COP -->
+    <div class="pick-card long">
+      <div class="badge">LONG</div>
+      <div class="ticker-name"><span class="ticker">COP</span><span class="name">ConocoPhillips</span></div>
+      <div class="pick-metrics">
+        <div class="pick-metric"><div class="label">Price</div><div class="val">$131.77</div></div>
+        <div class="pick-metric"><div class="label">P/E</div><div class="val">20.72x</div></div>
+        <div class="pick-metric"><div class="label">Mkt Cap</div><div class="val">$161B</div></div>
+        <div class="pick-metric"><div class="label">Oil Corr</div><div class="val" style="color:var(--green)">+0.45</div></div>
+        <div class="pick-metric"><div class="label">YTD</div><div class="val" style="color:var(--green)">+36.3%</div></div>
+        <div class="pick-metric"><div class="label">Target</div><div class="val" style="color:var(--accent)">$155&ndash;180</div></div>
+      </div>
+      <div class="thesis">Highest oil beta among large-cap E&amp;Ps with a +0.45 correlation &mdash; the strongest in our coverage universe. Pure-play upstream exposure maximizes leverage to elevated crude prices. Marathon Oil integration adds low-cost Bakken and Eagle Ford acreage.</div>
+      <div class="target">12-Month Target: $155&ndash;180 (+18&ndash;37% upside)</div>
+      <ul class="catalysts">
+        <li>Highest 60-day oil correlation (+0.45) provides maximum crude price leverage</li>
+        <li>Marathon Oil synergies deliver $500M+ in annual cost savings by H2 2026</li>
+        <li>Variable return framework returns 40%+ of CFO to shareholders at current oil prices</li>
+      </ul>
+    </div>
+    
+    <!-- JETS -->
+    <div class="pick-card short">
+      <div class="badge">SHORT</div>
+      <div class="ticker-name"><span class="ticker">JETS</span><span class="name">U.S. Global Jets ETF</span></div>
+      <div class="pick-metrics">
+        <div class="pick-metric"><div class="label">Price</div><div class="val">$24.79</div></div>
+        <div class="pick-metric"><div class="label">P/E</div><div class="val">13.23x</div></div>
+        <div class="pick-metric"><div class="label">AUM</div><div class="val">$787M</div></div>
+        <div class="pick-metric"><div class="label">Oil Corr</div><div class="val" style="color:var(--red)">&minus;0.38</div></div>
+        <div class="pick-metric"><div class="label">YTD</div><div class="val" style="color:var(--red)">&minus;12.4%</div></div>
+        <div class="pick-metric"><div class="label">Target</div><div class="val" style="color:var(--red)">$19&ndash;22</div></div>
+      </div>
+      <div class="thesis">Airlines face a double squeeze: jet fuel costs surging 40%+ YTD and potential demand destruction from consumer confidence decline. JETS ETF provides broad exposure to the sector&rsquo;s pain without single-name risk. Hedging programs roll off into higher spot prices through Q3.</div>
+      <div class="target">12-Month Target: $19&ndash;22 (11&ndash;23% downside)</div>
+      <ul class="catalysts">
+        <li>Q2 earnings season exposes fuel cost margin compression &mdash; guidance cuts expected</li>
+        <li>Hedging programs at DAL, UAL roll off into $90+ jet fuel by mid-year</li>
+        <li>Consumer spending slowdown from energy inflation reduces discretionary travel</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr class="section-rule">
+
+<!-- RISK -->
+<section class="section" id="risk">
+  <div class="section-label">Risk Management</div>
+  <h2 class="section-title">Risk Analysis &amp; Scenario Sensitivity</h2>
+  <div class="section-subtitle">Portfolio impact across oil price scenarios and key risk factors with mitigation strategies.</div>
+  
+  <div class="risk-table-wrap">
+    <table class="risk-table">
+      <thead>
+        <tr><th>Scenario</th><th>WTI Price</th><th>LNG</th><th>XOM</th><th>COP</th><th>JETS</th><th>Portfolio</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Hormuz Closure</td><td style="color:var(--red)">$130&ndash;150</td><td style="color:var(--green)">+35&ndash;45%</td><td style="color:var(--green)">+25&ndash;35%</td><td style="color:var(--green)">+40&ndash;55%</td><td style="color:var(--green)">+15&ndash;25%</td><td style="color:var(--green);font-weight:700">+28&ndash;40%</td></tr>
+        <tr><td>Prolonged Tension</td><td style="color:var(--accent)">$90&ndash;110</td><td style="color:var(--green)">+15&ndash;25%</td><td style="color:var(--green)">+10&ndash;18%</td><td style="color:var(--green)">+15&ndash;25%</td><td style="color:var(--green)">+8&ndash;15%</td><td style="color:var(--green);font-weight:700">+12&ndash;20%</td></tr>
+        <tr><td>Gradual De-escalation</td><td>$75&ndash;90</td><td style="color:var(--green)">+5&ndash;10%</td><td style="color:var(--green)">+3&ndash;8%</td><td style="color:var(--green)">+5&ndash;12%</td><td style="color:var(--red)">&minus;5&ndash;10%</td><td style="color:var(--green);font-weight:700">+2&ndash;8%</td></tr>
+        <tr><td>Rapid Resolution</td><td style="color:var(--navy)">$60&ndash;75</td><td style="color:var(--red)">&minus;10&ndash;15%</td><td style="color:var(--red)">&minus;8&ndash;12%</td><td style="color:var(--red)">&minus;15&ndash;20%</td><td style="color:var(--red)">&minus;8&ndash;15%</td><td style="color:var(--red);font-weight:700">&minus;10&ndash;15%</td></tr>
+        <tr><td>Global Recession</td><td style="color:var(--red)">$50&ndash;65</td><td style="color:var(--red)">&minus;20&ndash;30%</td><td style="color:var(--red)">&minus;15&ndash;25%</td><td style="color:var(--red)">&minus;25&ndash;35%</td><td style="color:var(--red)">&minus;5&ndash;15%</td><td style="color:var(--red);font-weight:700">&minus;16&ndash;25%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+  <div class="risk-grid">
+    <div class="risk-card">
+      <div class="risk-title">Rapid Diplomatic Resolution</div>
+      <div class="risk-desc">A swift end to the Hormuz crisis could reverse the oil rally quickly, leaving long positions exposed to a 20&ndash;30% oil price correction.</div>
+      <div class="risk-mitigation">Mitigation: Stop-losses at &minus;15% from entry on each position</div>
+    </div>
+    <div class="risk-card">
+      <div class="risk-title">OPEC+ Supply Flood</div>
+      <div class="risk-desc">If OPEC+ accelerates output beyond 206 kbd, spare capacity could overwhelm the market. Saudi Arabia holds 2+ mbd of spare.</div>
+      <div class="risk-mitigation">Mitigation: JETS short hedges long portfolio; reduce size if OPEC adds &gt;500 kbd</div>
+    </div>
+    <div class="risk-card">
+      <div class="risk-title">Global Demand Destruction</div>
+      <div class="risk-desc">Sustained $100+ oil could trigger a demand-side recession, ultimately reducing consumption and collapsing prices &mdash; hurting both longs and shorts.</div>
+      <div class="risk-mitigation">Mitigation: XOM's downstream operations partially hedge demand destruction</div>
+    </div>
+    <div class="risk-card">
+      <div class="risk-title">Regulatory / SPR Release</div>
+      <div class="risk-desc">U.S. government could release 100M+ barrels from the Strategic Petroleum Reserve, creating a temporary supply surge that pressures prices.</div>
+      <div class="risk-mitigation">Mitigation: SPR releases are temporary &mdash; thesis is structural, not tactical</div>
+    </div>
+    <div class="risk-card">
+      <div class="risk-title">Position Concentration Risk</div>
+      <div class="risk-desc">30% weight in LNG creates single-name concentration. Any Cheniere-specific event (operational, regulatory) could disproportionately impact portfolio.</div>
+      <div class="risk-mitigation">Mitigation: Diversified across 3 longs + 1 short; correlation structure limits co-movement</div>
+    </div>
+    <div class="risk-card">
+      <div class="risk-title">Correlation Breakdown</div>
+      <div class="risk-desc">Historical correlations may not hold in regime shifts. The JETS short may not fully offset energy long losses in a broad market selloff.</div>
+      <div class="risk-mitigation">Mitigation: Monitor 30-day rolling correlations; exit if JETS correlation flips positive</div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-rule">
+
+<!-- METHODOLOGY -->
+<section class="section" id="methodology">
+  <div class="section-label">Methodology</div>
+  <h2 class="section-title">Data Sources &amp; Methodology</h2>
+  <div class="section-subtitle">All analysis based on publicly available data as of April 7, 2026.</div>
+  
+  <div class="method-grid">
+    <div>
+      <h3 style="font-family:var(--serif);font-size:18px;font-weight:700;color:var(--text);margin-bottom:16px">Methodology</h3>
+      <p style="font-size:15px;color:var(--text-secondary);line-height:1.8;margin-bottom:12px">Price data sourced from Yahoo Finance and FRED at weekly frequency. Correlations computed as 60-day rolling Pearson correlation between WTI daily returns and individual equity daily returns. Normalized performance indexed to 100 at the start of 2022.</p>
+      <p style="font-size:15px;color:var(--text-secondary);line-height:1.8;margin-bottom:12px">Prediction model uses an ensemble of four components: trend extrapolation (50/200-day MA), mean reversion (20-week Bollinger deviation), volatility regime classification (30-day realized vol), and analyst consensus weighting (Goldman Sachs, JPMorgan, EIA). Scenario bands represent 1-sigma confidence intervals.</p>
+      <p style="font-size:15px;color:var(--text-secondary);line-height:1.8">Stock targets derived from sum-of-the-parts valuation, peer-group P/E analysis, and discounted cash flow sensitivity to oil price scenarios. Risk/reward ratios use defined stop-loss levels.</p>
+    </div>
+    <div>
+      <h3 style="font-family:var(--serif);font-size:18px;font-weight:700;color:var(--text);margin-bottom:16px">Sources</h3>
+      <ul class="source-list">
+        <li>Yahoo Finance &mdash; Price data, fundamentals, market data</li>
+        <li><a href="https://fred.stlouisfed.org/" target="_blank">FRED (Federal Reserve Economic Data)</a> &mdash; WTI crude oil prices</li>
+        <li><a href="https://www.eia.gov/" target="_blank">U.S. Energy Information Administration</a> &mdash; Supply/demand forecasts</li>
+        <li>Goldman Sachs Global Investment Research &mdash; Oil price forecasts, $135 peak risk scenario</li>
+        <li>JPMorgan Commodities Research &mdash; $150 Hormuz closure scenario</li>
+        <li>TD Securities &mdash; 1B barrel disruption estimate</li>
+        <li>OPEC Monthly Oil Market Report &mdash; Production data, voluntary cut details</li>
+        <li>Reuters, Bloomberg &mdash; Geopolitical event timeline, breaking news</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="name">Built by Rohan Jonnalagadda &middot; Perplexity Stock Pitch Competition 2026</div>
+  <div class="disclaimer">Data as of April 7, 2026. Past performance does not guarantee future results. This is not investment advice.</div>
+</footer>
+
+<script>
+const OIL_WEEKLY=[{"date":"2022-01-03","close":76.08},{"date":"2022-01-10","close":78.23},{"date":"2022-01-18","close":85.43},{"date":"2022-01-25","close":85.6},{"date":"2022-02-01","close":88.2},{"date":"2022-02-08","close":89.36},{"date":"2022-02-15","close":92.07},{"date":"2022-02-23","close":92.1},{"date":"2022-03-02","close":110.6},{"date":"2022-03-09","close":108.7},{"date":"2022-03-16","close":95.04,"ma50":92.47},{"date":"2022-03-23","close":114.93,"ma50":95.57},{"date":"2022-03-30","close":107.82,"ma50":98.15},{"date":"2022-04-06","close":96.23,"ma50":99.61},{"date":"2022-04-13","close":104.25,"ma50":100.74},{"date":"2022-04-21","close":103.79,"ma50":102.19},{"date":"2022-04-28","close":105.36,"ma50":103.18},{"date":"2022-05-05","close":108.26,"ma50":104.53},{"date":"2022-05-12","close":106.13,"ma50":105.14},{"date":"2022-05-19","close":112.21,"ma50":104.81},{"date":"2022-05-26","close":114.09,"ma50":105.77},{"date":"2022-06-03","close":118.87,"ma50":106.46},{"date":"2022-06-10","close":120.67,"ma50":107.61},{"date":"2022-06-17","close":109.56,"ma50":109.24},{"date":"2022-06-27","close":109.57,"ma50":110.14},{"date":"2022-07-05","close":99.5,"ma50":110.36},{"date":"2022-07-12","close":95.84,"ma50":110.28},{"date":"2022-07-19","close":104.22,"ma50":109.65},{"date":"2022-07-26","close":94.98,"ma50":108.86},{"date":"2022-08-02","close":94.42,"ma50":107.29},{"date":"2022-08-09","close":90.5,"ma50":105.13},{"date":"2022-08-16","close":86.53,"ma50":102.6},{"date":"2022-08-23","close":93.74,"ma50":99.62},{"date":"2022-08-30","close":91.64,"ma50":97.36},{"date":"2022-09-07","close":81.94,"ma50":95.23},{"date":"2022-09-14","close":88.48,"ma50":93.2},{"date":"2022-09-21","close":82.94,"ma50":91.55},{"date":"2022-09-28","close":82.15,"ma50":89.61},{"date":"2022-10-05","close":87.76,"ma50":88.28},{"date":"2022-10-12","close":87.27,"ma50":87.65},{"date":"2022-10-19","close":85.55,"ma50":87.23,"ma200":97.65},{"date":"2022-10-26","close":87.91,"ma50":86.72,"ma200":97.84},{"date":"2022-11-02","close":90.0,"ma50":86.49,"ma200":97.97},{"date":"2022-11-09","close":85.83,"ma50":86.05,"ma200":98.07},{"date":"2022-11-16","close":85.59,"ma50":86.09,"ma200":98.05},{"date":"2022-11-23","close":77.94,"ma50":85.42,"ma200":97.79},{"date":"2022-12-01","close":81.22,"ma50":84.83,"ma200":97.46},{"date":"2022-12-08","close":71.46,"ma50":84.33,"ma200":97.03},{"date":"2022-12-15","close":76.11,"ma50":83.41,"ma200":96.42},{"date":"2022-12-22","close":77.49,"ma50":82.06,"ma200":95.45},{"date":"2022-12-30","close":80.26,"ma50":81.43,"ma200":94.89},{"date":"2023-01-09","close":74.63,"ma50":80.29,"ma200":94.02},{"date":"2023-01-17","close":80.18,"ma50":79.27,"ma200":93.25},{"date":"2023-01-24","close":80.13,"ma50":78.38,"ma200":92.76},{"date":"2023-01-31","close":78.87,"ma50":77.66,"ma200":92.28},{"date":"2023-02-07","close":77.14,"ma50":77.19,"ma200":91.54},{"date":"2023-02-14","close":79.06,"ma50":77.23,"ma200":90.97},{"date":"2023-02-22","close":73.95,"ma50":77.4,"ma200":90.25},{"date":"2023-03-01","close":77.69,"ma50":77.59,"ma200":89.54},{"date":"2023-03-08","close":76.66,"ma50":77.81,"ma200":88.7},{"date":"2023-03-15","close":67.61,"ma50":77.2,"ma200":87.75},{"date":"2023-03-22","close":70.9,"ma50":76.62,"ma200":86.56},{"date":"2023-03-29","close":72.97,"ma50":75.97,"ma200":85.34},{"date":"2023-04-05","close":80.61,"ma50":75.75,"ma200":84.38},{"date":"2023-04-13","close":82.16,"ma50":75.94,"ma200":83.73},{"date":"2023-04-20","close":77.29,"ma50":76.42,"ma200":83.06},{"date":"2023-04-27","close":74.76,"ma50":76.16,"ma200":82.44},{"date":"2023-05-04","close":68.56,"ma50":75.72,"ma200":81.76},{"date":"2023-05-11","close":70.87,"ma50":75.31,"ma200":81.15},{"date":"2023-05-18","close":71.86,"ma50":74.59,"ma200":80.53},{"date":"2023-05-25","close":71.83,"ma50":74.52,"ma200":80.09},{"date":"2023-06-02","close":71.74,"ma50":74.7,"ma200":79.58},{"date":"2023-06-09","close":70.17,"ma50":74.69,"ma200":79.11},{"date":"2023-06-16","close":71.78,"ma50":73.8,"ma200":78.5},{"date":"2023-06-26","close":69.37,"ma50":72.68,"ma200":78.09},{"date":"2023-07-03","close":69.79,"ma50":71.61,"ma200":77.66},{"date":"2023-07-11","close":74.83,"ma50":71.27,"ma200":77.37},{"date":"2023-07-18","close":75.75,"ma50":71.6,"ma200":77.26},{"date":"2023-07-25","close":79.63,"ma50":72.09,"ma200":77.1},{"date":"2023-08-01","close":81.37,"ma50":73.01,"ma200":76.87},{"date":"2023-08-08","close":82.92,"ma50":73.94,"ma200":76.77},{"date":"2023-08-15","close":80.99,"ma50":75.17,"ma200":76.7},{"date":"2023-08-22","close":80.35,"ma50":76.06,"ma200":76.5},{"date":"2023-08-29","close":81.16,"ma50":77.09,"ma200":76.26},{"date":"2023-09-06","close":87.54,"ma50":78.57,"ma200":76.21},{"date":"2023-09-13","close":88.52,"ma50":80.4,"ma200":76.4},{"date":"2023-09-20","close":90.28,"ma50":82.17,"ma200":76.71},{"date":"2023-09-27","close":93.68,"ma50":83.68,"ma200":77.1},{"date":"2023-10-04","close":84.22,"ma50":84.85,"ma200":77.46},{"date":"2023-10-11","close":83.49,"ma50":85.22,"ma200":77.66},{"date":"2023-10-18","close":88.32,"ma50":85.69,"ma200":77.84},{"date":"2023-10-25","close":85.39,"ma50":86.06,"ma200":78.14},{"date":"2023-11-01","close":80.44,"ma50":86.27,"ma200":78.25},{"date":"2023-11-08","close":75.33,"ma50":86.22,"ma200":78.22},{"date":"2023-11-15","close":76.66,"ma50":85.44,"ma200":78.16},{"date":"2023-11-22","close":77.1,"ma50":84.29,"ma200":78.18},{"date":"2023-11-29","close":77.86,"ma50":82.83,"ma200":78.11},{"date":"2023-12-06","close":69.38,"ma50":81.06,"ma200":78.01},{"date":"2023-12-13","close":69.47,"ma50":79.16,"ma200":77.85},{"date":"2023-12-20","close":74.22,"ma50":78.0,"ma200":77.71},{"date":"2023-12-28","close":71.77,"ma50":76.74,"ma200":77.72},{"date":"2024-01-05","close":73.81,"ma50":75.3,"ma200":77.81},{"date":"2024-01-12","close":72.68,"ma50":74.23,"ma200":77.81},{"date":"2024-01-22","close":75.19,"ma50":73.65,"ma200":77.69},{"date":"2024-01-29","close":76.78,"ma50":73.56,"ma200":77.56},{"date":"2024-02-05","close":72.78,"ma50":73.39,"ma200":77.42},{"date":"2024-02-12","close":76.92,"ma50":73.31,"ma200":77.39},{"date":"2024-02-20","close":78.18,"ma50":73.81,"ma200":77.54},{"date":"2024-02-27","close":78.87,"ma50":74.6,"ma200":77.68},{"date":"2024-03-05","close":78.15,"ma50":75.21,"ma200":77.86},{"date":"2024-03-12","close":77.56,"ma50":75.67,"ma200":78.01},{"date":"2024-03-19","close":83.47,"ma50":76.62,"ma200":78.29},{"date":"2024-03-26","close":81.62,"ma50":77.57,"ma200":78.53},{"date":"2024-04-03","close":85.43,"ma50":78.6,"ma200":78.89},{"date":"2024-04-10","close":86.21,"ma50":79.59,"ma200":79.29},{"date":"2024-04-17","close":82.69,"ma50":80.62,"ma200":79.68},{"date":"2024-04-24","close":82.81,"ma50":81.38,"ma200":79.92},{"date":"2024-05-01","close":79.0,"ma50":81.8,"ma200":80.09},{"date":"2024-05-08","close":78.99,"ma50":81.87,"ma200":80.12},{"date":"2024-05-15","close":78.63,"ma50":81.86,"ma200":80.07},{"date":"2024-05-22","close":77.57,"ma50":81.95,"ma200":80.01},{"date":"2024-05-30","close":77.91,"ma50":81.62,"ma200":79.9},{"date":"2024-06-06","close":75.55,"ma50":80.96,"ma200":79.76},{"date":"2024-06-13","close":78.62,"ma50":80.35,"ma200":79.7},{"date":"2024-06-20","close":82.17,"ma50":79.8,"ma200":79.6},{"date":"2024-06-27","close":81.74,"ma50":79.43,"ma200":79.43},{"date":"2024-07-04","close":84.06,"ma50":79.45,"ma200":79.24},{"date":"2024-07-11","close":82.62,"ma50":79.46,"ma200":79.03},{"date":"2024-07-18","close":82.82,"ma50":79.82,"ma200":78.86},{"date":"2024-07-25","close":78.28,"ma50":79.81,"ma200":78.72},{"date":"2024-08-01","close":76.31,"ma50":79.53,"ma200":78.47},{"date":"2024-08-08","close":76.19,"ma50":79.12,"ma200":78.16},{"date":"2024-08-15","close":78.16,"ma50":79.44,"ma200":78.05},{"date":"2024-08-22","close":73.01,"ma50":79.08,"ma200":77.92},{"date":"2024-08-29","close":75.91,"ma50":78.56,"ma200":77.88},{"date":"2024-09-05","close":69.15,"ma50":77.57,"ma200":77.75},{"date":"2024-09-12","close":68.97,"ma50":76.02,"ma200":77.54},{"date":"2024-09-19","close":71.95,"ma50":74.85,"ma200":77.48},{"date":"2024-09-26","close":67.67,"ma50":73.66,"ma200":77.49},{"date":"2024-10-03","close":73.71,"ma50":72.81,"ma200":77.42},{"date":"2024-10-10","close":75.85,"ma50":72.65,"ma200":77.45},{"date":"2024-10-17","close":70.67,"ma50":72.45,"ma200":77.45},{"date":"2024-10-24","close":70.19,"ma50":71.7,"ma200":77.42},{"date":"2024-10-31","close":69.26,"ma50":71.18,"ma200":77.3},{"date":"2024-11-07","close":72.36,"ma50":70.76,"ma200":77.18},{"date":"2024-11-14","close":68.7,"ma50":70.51,"ma200":77.03},{"date":"2024-11-21","close":70.1,"ma50":70.63,"ma200":76.87},{"date":"2024-11-28","close":68.88,"ma50":70.5,"ma200":76.65},{"date":"2024-12-05","close":68.3,"ma50":70.34,"ma200":76.42},{"date":"2024-12-12","close":70.02,"ma50":70.23,"ma200":76.18},{"date":"2024-12-19","close":69.91,"ma50":69.8,"ma200":75.98},{"date":"2024-12-26","close":69.62,"ma50":69.55,"ma200":75.68},{"date":"2025-01-02","close":73.13,"ma50":69.66,"ma200":75.44},{"date":"2025-01-09","close":73.92,"ma50":70.15,"ma200":75.19},{"date":"2025-01-16","close":78.69,"ma50":70.85,"ma200":74.99},{"date":"2025-01-23","close":74.62,"ma50":71.59,"ma200":74.77},{"date":"2025-01-30","close":72.73,"ma50":72.04,"ma200":74.53},{"date":"2025-02-06","close":70.61,"ma50":72.31,"ma200":74.28},{"date":"2025-02-13","close":71.29,"ma50":72.63,"ma200":74.11},{"date":"2025-02-20","close":72.57,"ma50":72.92,"ma200":73.94},{"date":"2025-02-27","close":70.35,"ma50":72.85,"ma200":73.71},{"date":"2025-03-06","close":66.36,"ma50":72.66,"ma200":73.44},{"date":"2025-03-13","close":66.55,"ma50":72.16,"ma200":73.24},{"date":"2025-03-20","close":68.26,"ma50":71.52,"ma200":72.98},{"date":"2025-03-27","close":69.92,"ma50":70.61,"ma200":72.69},{"date":"2025-04-03","close":66.95,"ma50":70.01,"ma200":72.42},{"date":"2025-04-10","close":60.07,"ma50":68.76,"ma200":71.86},{"date":"2025-04-17","close":64.68,"ma50":67.79,"ma200":71.36},{"date":"2025-04-24","close":62.79,"ma50":66.95,"ma200":70.9},{"date":"2025-05-01","close":59.24,"ma50":65.83,"ma200":70.45},{"date":"2025-05-08","close":59.91,"ma50":64.7,"ma200":70.0},{"date":"2025-05-15","close":61.62,"ma50":64.15,"ma200":69.7},{"date":"2025-05-22","close":61.2,"ma50":63.69,"ma200":69.3},{"date":"2025-05-29","close":60.94,"ma50":63.08,"ma200":68.98},{"date":"2025-06-05","close":63.37,"ma50":62.42,"ma200":68.66},{"date":"2025-06-12","close":68.04,"ma50":62.02,"ma200":68.53},{"date":"2025-06-19","close":73.69,"ma50":63.3,"ma200":68.68},{"date":"2025-06-26","close":65.24,"ma50":63.83,"ma200":68.61},{"date":"2025-07-03","close":67.0,"ma50":64.1,"ma200":68.5},{"date":"2025-07-10","close":66.57,"ma50":64.79,"ma200":68.44},{"date":"2025-07-17","close":67.54,"ma50":65.66,"ma200":68.25},{"date":"2025-07-24","close":66.03,"ma50":66.07,"ma200":68.11},{"date":"2025-07-31","close":69.26,"ma50":66.67,"ma200":68.04},{"date":"2025-08-07","close":63.88,"ma50":67.08,"ma200":67.96},{"date":"2025-08-14","close":63.96,"ma50":67.17,"ma200":67.76},{"date":"2025-08-21","close":63.52,"ma50":66.86,"ma200":67.62},{"date":"2025-08-28","close":64.6,"ma50":65.9,"ma200":67.5},{"date":"2025-09-04","close":63.48,"ma50":65.58,"ma200":67.38},{"date":"2025-09-11","close":62.37,"ma50":65.22,"ma200":67.23},{"date":"2025-09-18","close":63.57,"ma50":64.83,"ma200":67.09},{"date":"2025-09-25","close":64.98,"ma50":64.49,"ma200":66.92},{"date":"2025-10-02","close":60.48,"ma50":64.12,"ma200":66.75},{"date":"2025-10-09","close":61.51,"ma50":63.48,"ma200":66.5},{"date":"2025-10-16","close":57.46,"ma50":62.8,"ma200":66.12},{"date":"2025-10-23","close":61.79,"ma50":62.31,"ma200":65.63},{"date":"2025-10-30","close":60.57,"ma50":62.08,"ma200":65.24},{"date":"2025-11-06","close":59.43,"ma50":61.71,"ma200":64.92},{"date":"2025-11-12","close":58.49,"ma50":61.26,"ma200":64.61},{"date":"2025-11-18","close":60.74,"ma50":60.98,"ma200":64.31},{"date":"2025-11-24","close":58.84,"ma50":60.49,"ma200":63.99},{"date":"2025-11-30","close":59.61,"ma50":60.01,"ma200":63.71},{"date":"2025-12-05","close":60.08,"ma50":59.66,"ma200":63.5},{"date":"2025-12-11","close":57.6,"ma50":59.36,"ma200":63.3},{"date":"2025-12-17","close":55.94,"ma50":59.17,"ma200":63.03},{"date":"2025-12-23","close":58.38,"ma50":59.03,"ma200":62.73},{"date":"2025-12-29","close":58.08,"ma50":58.73,"ma200":62.42},{"date":"2026-01-04","close":57.07,"ma50":58.45,"ma200":62.34},{"date":"2026-01-09","close":59.12,"ma50":58.22,"ma200":62.22},{"date":"2026-01-15","close":59.19,"ma50":58.26,"ma200":62.14},{"date":"2026-01-21","close":60.62,"ma50":58.38,"ma200":62.12},{"date":"2026-01-27","close":62.39,"ma50":58.58,"ma200":62.18},{"date":"2026-02-02","close":62.14,"ma50":59.01,"ma200":62.22},{"date":"2026-02-08","close":62.95,"ma50":59.51,"ma200":62.26},{"date":"2026-02-13","close":62.89,"ma50":60.22,"ma200":62.32},{"date":"2026-02-19","close":66.43,"ma50":60.9,"ma200":62.35},{"date":"2026-02-25","close":65.42,"ma50":61.71,"ma200":62.34},{"date":"2026-03-03","close":74.56,"ma50":62.94,"ma200":62.25},{"date":"2026-03-09","close":94.77,"ma50":66.32,"ma200":62.84},{"date":"2026-03-15","close":99.0,"ma50":69.58,"ma200":63.51},{"date":"2026-03-20","close":98.32,"ma50":73.2,"ma200":64.23},{"date":"2026-03-26","close":94.48,"ma50":76.4,"ma200":64.87},{"date":"2026-04-01","close":100.12,"ma50":80.15,"ma200":65.74},{"date":"2026-04-07","close":96.62,"ma50":84.66,"ma200":66.75}];
+const OIL_NORMALIZED=[{"date":"2022-01-03","value":100.0},{"date":"2022-01-18","value":112.29},{"date":"2022-02-01","value":115.93},{"date":"2022-02-15","value":121.02},{"date":"2022-03-02","value":145.37},{"date":"2022-03-16","value":124.92},{"date":"2022-03-30","value":141.72},{"date":"2022-04-13","value":137.03},{"date":"2022-04-28","value":138.49},{"date":"2022-05-12","value":139.5},{"date":"2022-05-26","value":149.96},{"date":"2022-06-10","value":158.61},{"date":"2022-06-27","value":144.02},{"date":"2022-07-12","value":125.97},{"date":"2022-07-26","value":124.84},{"date":"2022-08-09","value":118.95},{"date":"2022-08-23","value":123.21},{"date":"2022-09-07","value":107.7},{"date":"2022-09-21","value":109.02},{"date":"2022-10-05","value":115.35},{"date":"2022-10-19","value":112.45},{"date":"2022-11-02","value":118.3},{"date":"2022-11-16","value":112.5},{"date":"2022-12-01","value":106.76},{"date":"2022-12-15","value":100.04},{"date":"2022-12-30","value":105.49},{"date":"2023-01-17","value":105.39},{"date":"2023-01-31","value":103.67},{"date":"2023-02-14","value":103.92},{"date":"2023-03-01","value":102.12},{"date":"2023-03-15","value":88.87},{"date":"2023-03-29","value":95.91},{"date":"2023-04-13","value":107.99},{"date":"2023-04-27","value":98.26},{"date":"2023-05-11","value":93.15},{"date":"2023-05-25","value":94.41},{"date":"2023-06-09","value":92.23},{"date":"2023-06-26","value":91.18},{"date":"2023-07-11","value":98.36},{"date":"2023-07-25","value":104.67},{"date":"2023-08-08","value":108.99},{"date":"2023-08-22","value":105.61},{"date":"2023-09-06","value":115.06},{"date":"2023-09-20","value":118.66},{"date":"2023-10-04","value":110.7},{"date":"2023-10-18","value":116.09},{"date":"2023-11-01","value":105.73},{"date":"2023-11-15","value":100.76},{"date":"2023-11-29","value":102.34},{"date":"2023-12-13","value":91.31},{"date":"2023-12-28","value":94.33},{"date":"2024-01-12","value":95.53},{"date":"2024-01-29","value":100.92},{"date":"2024-02-12","value":101.1},{"date":"2024-02-27","value":103.67},{"date":"2024-03-12","value":101.95},{"date":"2024-03-26","value":107.28},{"date":"2024-04-10","value":113.31},{"date":"2024-04-24","value":108.85},{"date":"2024-05-08","value":103.82},{"date":"2024-05-22","value":101.96},{"date":"2024-06-06","value":99.3},{"date":"2024-06-20","value":108.0},{"date":"2024-07-04","value":110.49},{"date":"2024-07-18","value":108.86},{"date":"2024-08-01","value":100.3},{"date":"2024-08-15","value":102.73},{"date":"2024-08-29","value":99.78},{"date":"2024-09-12","value":90.65},{"date":"2024-09-26","value":88.95},{"date":"2024-10-10","value":99.7},{"date":"2024-10-24","value":92.26},{"date":"2024-11-07","value":95.11},{"date":"2024-11-21","value":92.14},{"date":"2024-12-05","value":89.77},{"date":"2024-12-19","value":91.89},{"date":"2025-01-02","value":96.12},{"date":"2025-01-16","value":103.43},{"date":"2025-01-30","value":95.6},{"date":"2025-02-13","value":93.7},{"date":"2025-02-27","value":92.47},{"date":"2025-03-13","value":87.47},{"date":"2025-03-27","value":91.9},{"date":"2025-04-10","value":78.96},{"date":"2025-04-24","value":82.53},{"date":"2025-05-08","value":78.75},{"date":"2025-05-22","value":80.44},{"date":"2025-06-05","value":83.29},{"date":"2025-06-19","value":96.86},{"date":"2025-07-03","value":88.07},{"date":"2025-07-17","value":88.77},{"date":"2025-07-31","value":91.04},{"date":"2025-08-14","value":84.07},{"date":"2025-08-28","value":84.91},{"date":"2025-09-11","value":81.98},{"date":"2025-09-25","value":85.41},{"date":"2025-10-09","value":80.85},{"date":"2025-10-23","value":81.22},{"date":"2025-11-06","value":78.12},{"date":"2025-11-18","value":79.84},{"date":"2025-11-30","value":78.35},{"date":"2025-12-11","value":75.71},{"date":"2025-12-23","value":76.74},{"date":"2026-01-04","value":75.01},{"date":"2026-01-15","value":77.8},{"date":"2026-01-27","value":82.01},{"date":"2026-02-08","value":82.74},{"date":"2026-02-19","value":87.32},{"date":"2026-03-03","value":98.0},{"date":"2026-03-15","value":130.13},{"date":"2026-03-26","value":124.19},{"date":"2026-04-07","value":127.0}];
+const SECTOR_NORMALIZED={"XLE":[{"date":"2022-01-03","value":100.0},{"date":"2022-01-18","value":113.21},{"date":"2022-02-01","value":119.33},{"date":"2022-02-15","value":118.91},{"date":"2022-03-02","value":127.44},{"date":"2022-03-16","value":124.92},{"date":"2022-03-30","value":135.41},{"date":"2022-04-13","value":139.11},{"date":"2022-04-28","value":134.81},{"date":"2022-05-12","value":136.53},{"date":"2022-05-26","value":151.94},{"date":"2022-06-10","value":155.05},{"date":"2022-06-27","value":128.8},{"date":"2022-07-12","value":120.41},{"date":"2022-07-26","value":127.75},{"date":"2022-08-09","value":130.65},{"date":"2022-08-23","value":143.62},{"date":"2022-09-07","value":136.84},{"date":"2022-09-21","value":132.79},{"date":"2022-10-05","value":141.56},{"date":"2022-10-19","value":147.54},{"date":"2022-11-02","value":154.98},{"date":"2022-11-16","value":161.06},{"date":"2022-12-01","value":158.79},{"date":"2022-12-15","value":149.28},{"date":"2022-12-30","value":152.88},{"date":"2023-01-17","value":157.53},{"date":"2023-01-31","value":157.18},{"date":"2023-02-14","value":157.32},{"date":"2023-03-01","value":149.14},{"date":"2023-03-15","value":135.2},{"date":"2023-03-29","value":143.13},{"date":"2023-04-13","value":152.18},{"date":"2023-04-27","value":146.52},{"date":"2023-05-11","value":137.02},{"date":"2023-05-25","value":138.2},{"date":"2023-06-09","value":142.15},{"date":"2023-06-26","value":137.64},{"date":"2023-07-11","value":145.44},{"date":"2023-07-25","value":150.51},{"date":"2023-08-08","value":152.85},{"date":"2023-08-22","value":153.06},{"date":"2023-09-06","value":159.49},{"date":"2023-09-20","value":157.99},{"date":"2023-10-04","value":149.88},{"date":"2023-10-18","value":160.71},{"date":"2023-11-01","value":148.55},{"date":"2023-11-15","value":147.85},{"date":"2023-11-30","value":147.82},{"date":"2023-12-14","value":148.13},{"date":"2023-12-29","value":146.52},{"date":"2024-01-16","value":141.03},{"date":"2024-01-30","value":148.55},{"date":"2024-02-13","value":145.72},{"date":"2024-02-28","value":149.81},{"date":"2024-03-13","value":157.92},{"date":"2024-03-27","value":163.23},{"date":"2024-04-11","value":170.78},{"date":"2024-04-25","value":168.89},{"date":"2024-05-09","value":164.91},{"date":"2024-05-23","value":159.45},{"date":"2024-06-07","value":157.29},{"date":"2024-06-24","value":159.52},{"date":"2024-07-09","value":155.12},{"date":"2024-07-23","value":157.88},{"date":"2024-08-06","value":152.01},{"date":"2024-08-20","value":154.98},{"date":"2024-09-04","value":153.41},{"date":"2024-09-18","value":153.65},{"date":"2024-10-02","value":158.55},{"date":"2024-10-16","value":157.67},{"date":"2024-10-30","value":153.86},{"date":"2024-11-13","value":165.19},{"date":"2024-11-27","value":166.24},{"date":"2024-12-12","value":156.73},{"date":"2024-12-27","value":147.78},{"date":"2025-01-14","value":159.42},{"date":"2025-01-29","value":156.76},{"date":"2025-02-12","value":155.61},{"date":"2025-02-27","value":156.62},{"date":"2025-03-13","value":152.36},{"date":"2025-03-27","value":162.32},{"date":"2025-04-10","value":134.53},{"date":"2025-04-25","value":144.01},{"date":"2025-05-09","value":144.08},{"date":"2025-05-23","value":143.31},{"date":"2025-06-09","value":146.07},{"date":"2025-06-24","value":148.41},{"date":"2025-07-09","value":153.9},{"date":"2025-07-23","value":151.73},{"date":"2025-08-06","value":148.06},{"date":"2025-08-20","value":149.95},{"date":"2025-09-04","value":155.68},{"date":"2025-09-18","value":156.8},{"date":"2025-10-02","value":154.56},{"date":"2025-10-16","value":149.04},{"date":"2025-10-30","value":152.92},{"date":"2025-11-13","value":158.13},{"date":"2025-11-28","value":158.09},{"date":"2025-12-12","value":159.07},{"date":"2025-12-29","value":155.96},{"date":"2026-01-13","value":164.28},{"date":"2026-01-28","value":174.94},{"date":"2026-02-11","value":192.17},{"date":"2026-02-26","value":192.42},{"date":"2026-03-12","value":201.01},{"date":"2026-03-26","value":215.03},{"date":"2026-04-02","value":207.1}],"JETS":[{"date":"2022-01-03","value":100.0},{"date":"2022-01-18","value":100.28},{"date":"2022-02-01","value":99.45},{"date":"2022-02-15","value":107.58},{"date":"2022-03-02","value":95.22},{"date":"2022-03-16","value":93.48},{"date":"2022-03-30","value":99.63},{"date":"2022-04-13","value":99.45},{"date":"2022-04-28","value":100.87},{"date":"2022-05-12","value":84.61},{"date":"2022-05-26","value":92.1},{"date":"2022-06-10","value":83.65},{"date":"2022-06-27","value":78.36},{"date":"2022-07-12","value":78.46},{"date":"2022-07-26","value":77.91},{"date":"2022-08-09","value":83.37},{"date":"2022-08-23","value":81.49},{"date":"2022-09-07","value":81.35},{"date":"2022-09-21","value":75.84},{"date":"2022-10-05","value":74.32},{"date":"2022-10-19","value":76.3},{"date":"2022-11-02","value":79.56},{"date":"2022-11-16","value":83.6},{"date":"2022-12-01","value":85.71},{"date":"2022-12-15","value":80.85},{"date":"2022-12-30","value":78.46},{"date":"2023-01-17","value":93.02},{"date":"2023-01-31","value":92.79},{"date":"2023-02-14","value":93.06},{"date":"2023-03-01","value":90.95},{"date":"2023-03-15","value":80.62},{"date":"2023-03-29","value":82.96},{"date":"2023-04-13","value":82.96},{"date":"2023-04-27","value":81.21},{"date":"2023-05-11","value":82.13},{"date":"2023-05-25","value":83.42},{"date":"2023-06-09","value":89.44},{"date":"2023-06-26","value":92.7},{"date":"2023-07-11","value":101.88},{"date":"2023-07-25","value":96.69},{"date":"2023-08-08","value":94.86},{"date":"2023-08-22","value":88.06},{"date":"2023-09-06","value":85.67},{"date":"2023-09-20","value":80.52},{"date":"2023-10-04","value":76.8},{"date":"2023-10-18","value":71.15},{"date":"2023-11-01","value":68.17},{"date":"2023-11-15","value":76.71},{"date":"2023-11-30","value":77.45},{"date":"2023-12-14","value":88.47},{"date":"2023-12-29","value":87.41},{"date":"2024-01-16","value":82.22},{"date":"2024-01-30","value":86.82},{"date":"2024-02-13","value":90.35},{"date":"2024-02-28","value":92.37},{"date":"2024-03-13","value":90.58},{"date":"2024-03-27","value":96.23},{"date":"2024-04-11","value":92.51},{"date":"2024-04-25","value":94.07},{"date":"2024-05-09","value":94.81},{"date":"2024-05-23","value":92.65},{"date":"2024-06-07","value":91.55},{"date":"2024-06-24","value":90.95},{"date":"2024-07-09","value":88.24},{"date":"2024-07-23","value":87.64},{"date":"2024-08-06","value":78.5},{"date":"2024-08-20","value":81.72},{"date":"2024-09-04","value":85.25},{"date":"2024-09-18","value":90.4},{"date":"2024-10-02","value":92.88},{"date":"2024-10-16","value":101.98},{"date":"2024-10-30","value":105.93},{"date":"2024-11-13","value":112.03},{"date":"2024-11-27","value":112.49},{"date":"2024-12-12","value":117.23},{"date":"2024-12-27","value":117.5},{"date":"2025-01-14","value":120.12},{"date":"2025-01-29","value":120.26},{"date":"2025-02-12","value":118.74},{"date":"2025-02-27","value":111.35},{"date":"2025-03-13","value":96.46},{"date":"2025-03-27","value":100.09},{"date":"2025-04-10","value":85.39},{"date":"2025-04-25","value":89.62},{"date":"2025-05-09","value":100.32},{"date":"2025-05-23","value":100.69},{"date":"2025-06-09","value":107.12},{"date":"2025-06-24","value":104.09},{"date":"2025-07-09","value":109.65},{"date":"2025-07-23","value":117.36},{"date":"2025-08-06","value":109.42},{"date":"2025-08-20","value":115.85},{"date":"2025-09-04","value":119.29},{"date":"2025-09-18","value":119.02},{"date":"2025-10-02","value":113.73},{"date":"2025-10-16","value":114.56},{"date":"2025-10-30","value":111.35},{"date":"2025-11-13","value":115.66},{"date":"2025-11-28","value":120.85},{"date":"2025-12-12","value":129.9},{"date":"2025-12-29","value":128.85},{"date":"2026-01-13","value":132.11},{"date":"2026-01-28","value":127.19},{"date":"2026-02-11","value":137.21},{"date":"2026-02-26","value":136.1},{"date":"2026-03-12","value":111.25},{"date":"2026-03-26","value":114.88},{"date":"2026-04-02","value":114.52}],"XLI":[{"date":"2022-01-03","value":100.0},{"date":"2022-01-18","value":99.7},{"date":"2022-02-01","value":97.32},{"date":"2022-02-15","value":95.75},{"date":"2022-03-02","value":95.77},{"date":"2022-03-16","value":96.39},{"date":"2022-03-30","value":99.67},{"date":"2022-04-13","value":95.34},{"date":"2022-04-28","value":93.13},{"date":"2022-05-12","value":87.6},{"date":"2022-05-26","value":89.15},{"date":"2022-06-10","value":86.56},{"date":"2022-06-27","value":84.44},{"date":"2022-07-12","value":82.95},{"date":"2022-07-26","value":86.13},{"date":"2022-08-09","value":91.23},{"date":"2022-08-23","value":92.57},{"date":"2022-09-07","value":89.37},{"date":"2022-09-21","value":83.56},{"date":"2022-10-05","value":83.7},{"date":"2022-10-19","value":83.91},{"date":"2022-11-02","value":88.24},{"date":"2022-11-16","value":94.23},{"date":"2022-12-01","value":96.96},{"date":"2022-12-15","value":93.88},{"date":"2022-12-30","value":93.59},{"date":"2023-01-17","value":96.81},{"date":"2023-01-31","value":97.06},{"date":"2023-02-14","value":97.95},{"date":"2023-03-01","value":96.6},{"date":"2023-03-15","value":92.46},{"date":"2023-03-29","value":94.96},{"date":"2023-04-13","value":95.24},{"date":"2023-04-27","value":94.38},{"date":"2023-05-11","value":93.78},{"date":"2023-05-25","value":93.02},{"date":"2023-06-09","value":97.58},{"date":"2023-06-26","value":99.24},{"date":"2023-07-11","value":103.85},{"date":"2023-07-25","value":104.5},{"date":"2023-08-08","value":103.94},{"date":"2023-08-22","value":100.88},{"date":"2023-09-06","value":101.5},{"date":"2023-09-20","value":98.95},{"date":"2023-10-04","value":95.3},{"date":"2023-10-18","value":95.92},{"date":"2023-11-01","value":94.03},{"date":"2023-11-15","value":99.98},{"date":"2023-11-30","value":102.01},{"date":"2023-12-14","value":107.84},{"date":"2023-12-29","value":108.62},{"date":"2024-01-16","value":105.76},{"date":"2024-01-30","value":108.83},{"date":"2024-02-13","value":110.46},{"date":"2024-02-28","value":114.95},{"date":"2024-03-13","value":116.77},{"date":"2024-03-27","value":120.01},{"date":"2024-04-11","value":118.38},{"date":"2024-04-25","value":116.7},{"date":"2024-05-09","value":119.68},{"date":"2024-05-23","value":118.0},{"date":"2024-06-07","value":116.57},{"date":"2024-06-24","value":117.28},{"date":"2024-07-09","value":115.15},{"date":"2024-07-23","value":119.97},{"date":"2024-08-06","value":116.3},{"date":"2024-08-20","value":121.39},{"date":"2024-09-04","value":122.62},{"date":"2024-09-18","value":125.64},{"date":"2024-10-02","value":128.89},{"date":"2024-10-16","value":132.69},{"date":"2024-10-30","value":129.02},{"date":"2024-11-13","value":135.56},{"date":"2024-11-27","value":136.44},{"date":"2024-12-12","value":131.3},{"date":"2024-12-27","value":126.99},{"date":"2025-01-14","value":128.11},{"date":"2025-01-29","value":131.3},{"date":"2025-02-12","value":131.27},{"date":"2025-02-27","value":128.2},{"date":"2025-03-13","value":122.72},{"date":"2025-03-27","value":126.63},{"date":"2025-04-10","value":117.68},{"date":"2025-04-25","value":122.94},{"date":"2025-05-09","value":129.7},{"date":"2025-05-23","value":134.2},{"date":"2025-06-09","value":137.98},{"date":"2025-06-24","value":138.23},{"date":"2025-07-09","value":142.84},{"date":"2025-07-23","value":146.49},{"date":"2025-08-06","value":143.83},{"date":"2025-08-20","value":144.1},{"date":"2025-09-04","value":144.36},{"date":"2025-09-18","value":145.56},{"date":"2025-10-02","value":146.94},{"date":"2025-10-16","value":144.46},{"date":"2025-10-30","value":147.41},{"date":"2025-11-13","value":144.84},{"date":"2025-11-28","value":146.46},{"date":"2025-12-12","value":149.36},{"date":"2025-12-29","value":149.49},{"date":"2026-01-13","value":156.29},{"date":"2026-01-28","value":156.41},{"date":"2026-02-11","value":166.61},{"date":"2026-02-26","value":168.38},{"date":"2026-03-12","value":157.46},{"date":"2026-03-26","value":153.68},{"date":"2026-04-02","value":156.06}],"XLP":[{"date":"2022-01-03","value":100.0},{"date":"2022-01-18","value":98.47},{"date":"2022-02-01","value":98.44},{"date":"2022-02-15","value":97.5},{"date":"2022-03-02","value":97.6},{"date":"2022-03-16","value":95.34},{"date":"2022-03-30","value":98.66},{"date":"2022-04-13","value":102.28},{"date":"2022-04-28","value":103.51},{"date":"2022-05-12","value":98.33},{"date":"2022-05-26","value":96.16},{"date":"2022-06-10","value":93.28},{"date":"2022-06-27","value":94.23},{"date":"2022-07-12","value":94.15},{"date":"2022-07-26","value":95.19},{"date":"2022-08-09","value":96.61},{"date":"2022-08-23","value":98.31},{"date":"2022-09-07","value":95.27},{"date":"2022-09-21","value":91.67},{"date":"2022-10-05","value":88.86},{"date":"2022-10-19","value":89.27},{"date":"2022-11-02","value":92.41},{"date":"2022-11-16","value":95.86},{"date":"2022-12-01","value":99.66},{"date":"2022-12-15","value":97.57},{"date":"2022-12-30","value":96.69},{"date":"2023-01-17","value":97.0},{"date":"2023-01-31","value":95.64},{"date":"2023-02-14","value":94.85},{"date":"2023-03-01","value":92.74},{"date":"2023-03-15","value":94.15},{"date":"2023-03-29","value":95.85},{"date":"2023-04-13","value":98.13},{"date":"2023-04-27","value":99.91},{"date":"2023-05-11","value":99.64},{"date":"2023-05-25","value":94.92},{"date":"2023-06-09","value":94.82},{"date":"2023-06-26","value":95.82},{"date":"2023-07-11","value":95.4},{"date":"2023-07-25","value":98.44},{"date":"2023-08-08","value":96.91},{"date":"2023-08-22","value":93.54},{"date":"2023-09-06","value":92.66},{"date":"2023-09-20","value":92.66},{"date":"2023-10-04","value":88.7},{"date":"2023-10-18","value":88.24},{"date":"2023-11-01","value":87.92},{"date":"2023-11-15","value":91.37},{"date":"2023-11-30","value":91.65},{"date":"2023-12-14","value":92.4},{"date":"2023-12-29","value":93.42},{"date":"2024-01-16","value":93.9},{"date":"2024-01-30","value":95.28},{"date":"2024-02-13","value":94.47},{"date":"2024-02-28","value":96.72},{"date":"2024-03-13","value":98.77},{"date":"2024-03-27","value":98.91},{"date":"2024-04-11","value":96.15},{"date":"2024-04-25","value":98.25},{"date":"2024-05-09","value":100.1},{"date":"2024-05-23","value":99.74},{"date":"2024-06-07","value":100.73},{"date":"2024-06-24","value":101.05},{"date":"2024-07-09","value":99.95},{"date":"2024-07-23","value":100.99},{"date":"2024-08-06","value":101.48},{"date":"2024-08-20","value":105.29},{"date":"2024-09-04","value":108.27},{"date":"2024-09-18","value":107.83},{"date":"2024-10-02","value":106.38},{"date":"2024-10-16","value":106.91},{"date":"2024-10-30","value":104.12},{"date":"2024-11-13","value":104.89},{"date":"2024-11-27","value":107.39},{"date":"2024-12-12","value":106.68},{"date":"2024-12-27","value":102.85},{"date":"2025-01-14","value":99.21},{"date":"2025-01-29","value":102.4},{"date":"2025-02-12","value":104.47},{"date":"2025-02-27","value":106.34},{"date":"2025-03-13","value":102.89},{"date":"2025-03-27","value":104.81},{"date":"2025-04-10","value":102.92},{"date":"2025-04-25","value":104.85},{"date":"2025-05-09","value":104.94},{"date":"2025-05-23","value":105.84},{"date":"2025-06-09","value":105.81},{"date":"2025-06-24","value":105.49},{"date":"2025-07-09","value":104.82},{"date":"2025-07-23","value":105.9},{"date":"2025-08-06","value":105.86},{"date":"2025-08-20","value":107.94},{"date":"2025-09-04","value":104.59},{"date":"2025-09-18","value":103.16},{"date":"2025-10-02","value":101.09},{"date":"2025-10-16","value":102.05},{"date":"2025-10-30","value":99.22},{"date":"2025-11-13","value":100.29},{"date":"2025-11-28","value":102.94},{"date":"2025-12-12","value":103.01},{"date":"2025-12-29","value":101.53},{"date":"2026-01-13","value":105.2},{"date":"2026-01-28","value":106.77},{"date":"2026-02-11","value":114.66},{"date":"2026-02-26","value":115.25},{"date":"2026-03-12","value":109.27},{"date":"2026-03-26","value":105.24},{"date":"2026-04-02","value":106.21}],"XLK":[{"date":"2022-01-03","value":100.0},{"date":"2022-01-18","value":92.17},{"date":"2022-02-01","value":92.51},{"date":"2022-02-15","value":90.54},{"date":"2022-03-02","value":87.89},{"date":"2022-03-16","value":85.96},{"date":"2022-03-30","value":91.91},{"date":"2022-04-13","value":85.63},{"date":"2022-04-28","value":84.08},{"date":"2022-05-12","value":74.92},{"date":"2022-05-26","value":77.96},{"date":"2022-06-10","value":74.69},{"date":"2022-06-27","value":75.52},{"date":"2022-07-12","value":73.64},{"date":"2022-07-26","value":76.42},{"date":"2022-08-09","value":82.22},{"date":"2022-08-23","value":81.81},{"date":"2022-09-07","value":76.39},{"date":"2022-09-21","value":72.17},{"date":"2022-10-05","value":72.36},{"date":"2022-10-19","value":68.96},{"date":"2022-11-02","value":69.75},{"date":"2022-11-16","value":75.08},{"date":"2022-12-01","value":77.58},{"date":"2022-12-15","value":73.61},{"date":"2022-12-30","value":70.9},{"date":"2023-01-17","value":74.68},{"date":"2023-01-31","value":77.46},{"date":"2023-02-14","value":81.71},{"date":"2023-03-01","value":77.21},{"date":"2023-03-15","value":79.61},{"date":"2023-03-29","value":83.84},{"date":"2023-04-13","value":85.16},{"date":"2023-04-27","value":85.02},{"date":"2023-05-11","value":86.12},{"date":"2023-05-25","value":91.28},{"date":"2023-06-09","value":94.59},{"date":"2023-06-26","value":95.4},{"date":"2023-07-11","value":98.02},{"date":"2023-07-25","value":101.68},{"date":"2023-08-08","value":97.04},{"date":"2023-08-22","value":95.67},{"date":"2023-09-06","value":99.68},{"date":"2023-09-20","value":94.92},{"date":"2023-10-04","value":93.96},{"date":"2023-10-18","value":95.56},{"date":"2023-11-01","value":95.25},{"date":"2023-11-15","value":103.85},{"date":"2023-11-30","value":105.49},{"date":"2023-12-14","value":108.67},{"date":"2023-12-29","value":109.66},{"date":"2024-01-16","value":109.8},{"date":"2024-01-30","value":115.04},{"date":"2024-02-13","value":115.52},{"date":"2024-02-28","value":116.62},{"date":"2024-03-13","value":118.93},{"date":"2024-03-27","value":118.92},{"date":"2024-04-11","value":118.96},{"date":"2024-04-25","value":112.58},{"date":"2024-05-09","value":116.67},{"date":"2024-05-23","value":121.58},{"date":"2024-06-07","value":122.84},{"date":"2024-06-24","value":126.72},{"date":"2024-07-09","value":133.48},{"date":"2024-07-23","value":128.3},{"date":"2024-08-06","value":114.29},{"date":"2024-08-20","value":127.77},{"date":"2024-09-04","value":119.46},{"date":"2024-09-18","value":123.74},{"date":"2024-10-02","value":126.42},{"date":"2024-10-16","value":130.7},{"date":"2024-10-30","value":130.82},{"date":"2024-11-13","value":134.08},{"date":"2024-11-27","value":131.94},{"date":"2024-12-12","value":135.62},{"date":"2024-12-27","value":135.31},{"date":"2025-01-14","value":129.76},{"date":"2025-01-29","value":132.03},{"date":"2025-02-12","value":134.36},{"date":"2025-02-27","value":126.82},{"date":"2025-03-13","value":118.31},{"date":"2025-03-27","value":120.51},{"date":"2025-04-10","value":110.75},{"date":"2025-04-25","value":118.78},{"date":"2025-05-09","value":123.97},{"date":"2025-05-23","value":129.23},{"date":"2025-06-09","value":136.47},{"date":"2025-06-24","value":140.86},{"date":"2025-07-09","value":146.9},{"date":"2025-07-23","value":148.3},{"date":"2025-08-06","value":149.87},{"date":"2025-08-20","value":148.05},{"date":"2025-09-04","value":149.64},{"date":"2025-09-18","value":157.32},{"date":"2025-10-02","value":163.04},{"date":"2025-10-16","value":162.1},{"date":"2025-10-30","value":171.15},{"date":"2025-11-13","value":163.27},{"date":"2025-11-28","value":163.07},{"date":"2025-12-12","value":163.73},{"date":"2025-12-29","value":166.21},{"date":"2026-01-13","value":166.91},{"date":"2026-01-28","value":170.04},{"date":"2026-02-11","value":162.91},{"date":"2026-02-26","value":160.68},{"date":"2026-03-12","value":157.06},{"date":"2026-03-26","value":150.98},{"date":"2026-04-02","value":154.96}]};
+const CORRELATIONS={"XLE":{"full":0.576,"recent_60d":0.329,"ytd_2026":0.338},"JETS":{"full":-0.073,"recent_60d":-0.382,"ytd_2026":-0.372},"XLI":{"full":0.079,"recent_60d":-0.311,"ytd_2026":-0.283},"XLP":{"full":-0.02,"recent_60d":0.032,"ytd_2026":0.059},"XLK":{"full":0.043,"recent_60d":-0.246,"ytd_2026":-0.257},"XOM":{"full":0.574,"recent_60d":0.344,"ytd_2026":0.36},"CVX":{"full":0.511,"recent_60d":0.332,"ytd_2026":0.322},"DAL":{"full":-0.061,"recent_60d":-0.256,"ytd_2026":-0.245},"UAL":{"full":-0.09,"recent_60d":-0.309,"ytd_2026":-0.311},"LNG":{"full":0.324,"recent_60d":0.27,"ytd_2026":0.273},"DVN":{"full":0.534,"recent_60d":0.408,"ytd_2026":0.391},"COP":{"full":0.569,"recent_60d":0.453,"ytd_2026":0.444}};
+const YTD_RETURNS={"XLE":31.8,"JETS":-12.4,"XLI":4.0,"XLP":4.6,"XLK":-4.8,"XOM":33.6,"CVX":29.3,"DAL":-5.0,"UAL":-21.0,"LNG":43.7,"DVN":31.9,"COP":36.3};
+const OIL_YTD=67.5;
+const LATEST_OIL=96.80;
+const OIL_HIGH_2026=119.48;
+const OIL_LOW_2026=55.99;
+
+
+// === IFRAME-SAFE INITIALIZATION ===
+var _appInit = false;
+
+function smoothScroll(e, target) {
+  e.preventDefault();
+  var el = document.querySelector(target);
+  if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+// Sector name map
+var SECTOR_NAMES = {
+  XLE:'Energy Select',XOM:'Exxon Mobil',CVX:'Chevron',COP:'ConocoPhillips',
+  DVN:'Devon Energy',LNG:'Cheniere Energy',XLI:'Industrials',
+  XLP:'Consumer Staples',XLK:'Technology',JETS:'Airlines ETF',DAL:'Delta Air Lines',UAL:'United Airlines'
+};
+
+function buildHeatmap() {
+  var grid = document.getElementById('heatmapGrid');
+  var tickers = ['XLE','XOM','CVX','COP','DVN','LNG','XLI','XLP','XLK','JETS','DAL','UAL'];
+  tickers.forEach(function(t) {
+    var corr = CORRELATIONS[t].recent_60d;
+    var ytd = YTD_RETURNS[t];
+    var corrColor = corr > 0.2 ? 'var(--green)' : corr < -0.2 ? 'var(--red)' : 'var(--text-muted)';
+    var ytdColor = ytd > 0 ? 'var(--green)' : 'var(--red)';
+    
+    var card = document.createElement('div');
+    card.className = 'heatmap-card';
+    card.innerHTML = '<div class="ticker">' + t + '</div>' +
+      '<div class="name">' + (SECTOR_NAMES[t]||t) + '</div>' +
+      '<div class="corr" style="color:' + corrColor + '">' + (corr > 0 ? '+' : '') + corr.toFixed(2) + '</div>' +
+      '<div class="ytd" style="color:' + ytdColor + '">YTD: ' + (ytd > 0 ? '+' : '') + ytd.toFixed(1) + '%</div>';
+    grid.appendChild(card);
+  });
+}
+
+// Chart defaults for editorial style
+Chart.defaults.font.family = "'Source Sans 3','Source Sans Pro',system-ui,sans-serif";
+Chart.defaults.color = '#8A8A8A';
+
+function buildOilChart() {
+  var ctx = document.getElementById('oilChart').getContext('2d');
+  var dates = OIL_WEEKLY.map(function(d){return d.date});
+  var closes = OIL_WEEKLY.map(function(d){return d.close});
+  var ma50 = OIL_WEEKLY.map(function(d){return d.ma50 || null});
+  var ma200 = OIL_WEEKLY.map(function(d){return d.ma200 || null});
+  
+  var events = [
+    {date:'2022-02-23', label:'Russia\nInvades', color:'rgba(158,43,37,0.6)', yPos:'bottom'},
+    {date:'2023-04-03', label:'OPEC\nCuts', color:'rgba(184,54,14,0.6)', yPos:'bottom'},
+    {date:'2026-02-23', label:'Iran War', color:'rgba(158,43,37,0.6)', yPos:'top'},
+    {date:'2026-03-09', label:'Peak $119', color:'rgba(196,149,106,0.8)', yPos:'middle'},
+    {date:'2026-04-07', label:'Trump -14%', color:'rgba(158,43,37,0.6)', yPos:'bottom'}
+  ];
+  
+  var annotations = {};
+  events.forEach(function(ev, i) {
+    var idx = dates.indexOf(ev.date);
+    if (idx === -1) {
+      for (var j = 0; j < dates.length; j++) {
+        if (dates[j] >= ev.date) { idx = j; break; }
+      }
+    }
+    if (idx === -1) idx = dates.length - 1;
+    
+    annotations['line'+i] = {
+      type: 'line',
+      xMin: idx, xMax: idx,
+      borderColor: ev.color,
+      borderWidth: 1,
+      borderDash: [4,4]
+    };
+    var yVal = ev.yPos === 'top' ? 130 : (ev.yPos === 'middle' ? 120 : 55);
+    annotations['label'+i] = {
+      type: 'label',
+      xValue: idx,
+      yValue: yVal,
+      content: [ev.label],
+      color: '#8A8A8A',
+      font: {size: 9, family: "'Source Sans 3'"},
+      textAlign: 'center'
+    };
+  });
+  
+  var lastIdx = dates.length - 1;
+  annotations['todayDot'] = {
+    type: 'point',
+    xValue: lastIdx,
+    yValue: closes[lastIdx],
+    radius: 5,
+    backgroundColor: '#B8360E',
+    borderColor: '#B8360E',
+    borderWidth: 0
+  };
+  
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: dates,
+      datasets: [
+        {
+          label: 'WTI Close',
+          data: closes,
+          borderColor: '#1B4D3E',
+          backgroundColor: 'rgba(27,77,62,0.06)',
+          fill: true,
+          borderWidth: 2,
+          pointRadius: 0,
+          pointHoverRadius: 4,
+          tension: 0.1
+        },
+        {
+          label: '50-Day MA',
+          data: ma50,
+          borderColor: '#B8360E',
+          borderWidth: 1.5,
+          borderDash: [6,3],
+          pointRadius: 0,
+          fill: false,
+          spanGaps: true
+        },
+        {
+          label: '200-Day MA',
+          data: ma200,
+          borderColor: '#2C5F8A',
+          borderWidth: 1.5,
+          borderDash: [6,3],
+          pointRadius: 0,
+          fill: false,
+          spanGaps: true
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: {mode:'index',intersect:false},
+      plugins: {
+        legend: {
+          labels: {color:'#5C5C5C',font:{size:11},usePointStyle:true,pointStyle:'line',padding:20}
+        },
+        tooltip: {
+          backgroundColor:'#FFFFFF',
+          titleColor:'#1A1A1A',
+          bodyColor:'#5C5C5C',
+          borderColor:'#E5E2DB',
+          borderWidth:1,
+          titleFont:{size:12},
+          bodyFont:{size:12},
+          callbacks: {
+            label: function(ctx) {
+              if (ctx.raw == null) return null;
+              return ctx.dataset.label + ': $' + ctx.raw.toFixed(2);
+            }
+          }
+        },
+        annotation: {annotations: annotations}
+      },
+      scales: {
+        x: {
+          ticks: {
+            color:'#8A8A8A',
+            font:{size:10},
+            maxTicksLimit: 12,
+            callback: function(val,idx) {
+              var d = this.getLabelForValue(val);
+              return d ? d.substring(0,7) : '';
+            }
+          },
+          grid:{color:'#F2F0EB'}
+        },
+        y: {
+          ticks: {
+            color:'#8A8A8A',
+            font:{size:10},
+            callback: function(v){return '$'+v}
+          },
+          grid:{color:'#F2F0EB'}
+        }
+      }
+    }
+  });
+}
+
+function buildSectorChart() {
+  var ctx = document.getElementById('sectorChart').getContext('2d');
+  var oilDates = OIL_NORMALIZED.map(function(d){return d.date});
+  var oilVals = OIL_NORMALIZED.map(function(d){return d.value});
+  
+  var sectorKeys = ['XLE','JETS','XLI','XLP','XLK'];
+  var sectorColors = {
+    XLE:'#1B4D3E', JETS:'#9E2B25', XLI:'#2C5F8A', XLP:'#C4956A', XLK:'#8A8A8A'
+  };
+  var sectorDash = {
+    XLE:[], JETS:[5,3], XLI:[], XLP:[], XLK:[]
+  };
+  
+  var datasets = [{
+    label: 'WTI Crude',
+    data: oilVals,
+    borderColor: '#B8360E',
+    borderWidth: 2,
+    pointRadius: 0,
+    fill: false,
+    tension: 0.1
+  }];
+  
+  sectorKeys.forEach(function(key) {
+    var sData = SECTOR_NORMALIZED[key];
+    if (!sData) return;
+    var sMap = {};
+    sData.forEach(function(d){sMap[d.date]=d.value});
+    var vals = oilDates.map(function(d){return sMap[d]||null});
+    datasets.push({
+      label: key,
+      data: vals,
+      borderColor: sectorColors[key],
+      borderWidth: 1.5,
+      borderDash: sectorDash[key]||[],
+      pointRadius: 0,
+      fill: false,
+      tension: 0.1,
+      spanGaps: true
+    });
+  });
+  
+  new Chart(ctx, {
+    type: 'line',
+    data: {labels: oilDates, datasets: datasets},
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: {mode:'index',intersect:false},
+      plugins: {
+        legend: {
+          labels: {color:'#5C5C5C',font:{size:11},usePointStyle:true,pointStyle:'line',padding:16}
+        },
+        tooltip: {
+          backgroundColor:'#FFFFFF',
+          titleColor:'#1A1A1A',
+          bodyColor:'#5C5C5C',
+          borderColor:'#E5E2DB',
+          borderWidth:1,
+          titleFont:{size:12},
+          bodyFont:{size:12},
+          callbacks: {
+            label: function(ctx) {
+              if (ctx.raw == null) return null;
+              return ctx.dataset.label + ': ' + ctx.raw.toFixed(1);
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          ticks: {
+            color:'#8A8A8A',
+            font:{size:10},
+            maxTicksLimit: 10,
+            callback: function(val) {
+              var d = this.getLabelForValue(val);
+              return d ? d.substring(0,7) : '';
+            }
+          },
+          grid:{color:'#F2F0EB'}
+        },
+        y: {
+          ticks: {
+            color:'#8A8A8A',
+            font:{size:10}
+          },
+          grid:{color:'#F2F0EB'}
+        }
+      }
+    }
+  });
+}
+
+function buildPredictionChart() {
+  var ctx = document.getElementById('predictionChart').getContext('2d');
+  
+  var hist = OIL_WEEKLY.slice(-30);
+  var histDates = hist.map(function(d){return d.date});
+  var histPrices = hist.map(function(d){return d.close});
+  
+  var forwardDates = [];
+  var d = new Date(2026, 3, 7);
+  for (var i = 0; i < 30; i++) {
+    d.setDate(d.getDate() + 7);
+    var m = ('0'+(d.getMonth()+1)).slice(-2);
+    var day = ('0'+d.getDate()).slice(-2);
+    forwardDates.push(d.getFullYear()+'-'+m+'-'+day);
+  }
+  
+  var allDates = histDates.concat(forwardDates);
+  var splitIdx = histDates.length;
+  var histLine = histPrices.concat(forwardDates.map(function(){return null}));
+  
+  var lastPrice = histPrices[histPrices.length - 1];
+  
+  function genPath(startPrice, endPrice, volatility) {
+    var path = [startPrice];
+    var steps = 30;
+    for (var i = 1; i <= steps; i++) {
+      var progress = i / steps;
+      var eased = 1 - Math.pow(1 - progress, 2);
+      var base = startPrice + (endPrice - startPrice) * eased;
+      var noise = Math.sin(i * 0.8) * volatility * (1 - progress * 0.5) + Math.cos(i * 1.3) * volatility * 0.5;
+      path.push(Math.round((base + noise) * 100) / 100);
+    }
+    return path;
+  }
+  
+  var bullPath = genPath(lastPrice, 130, 5);
+  var basePath = genPath(lastPrice, 85, 3);
+  var bearPath = genPath(lastPrice, 65, 4);
+  
+  var bullUpper = bullPath.map(function(v){return v ? v + 8 : null});
+  var bullLower = bullPath.map(function(v){return v ? v - 8 : null});
+  var baseUpper = basePath.map(function(v){return v ? v + 6 : null});
+  var baseLower = basePath.map(function(v){return v ? v - 6 : null});
+  var bearUpper = bearPath.map(function(v){return v ? v + 7 : null});
+  var bearLower = bearPath.map(function(v){return v ? v - 7 : null});
+  
+  var nullHist = histDates.map(function(){return null});
+  
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: allDates,
+      datasets: [
+        {
+          label: 'Historical',
+          data: histLine,
+          borderColor: '#1B4D3E',
+          borderWidth: 2,
+          pointRadius: 0,
+          fill: false,
+          tension: 0.1
+        },
+        {
+          label: 'Bull ($130)',
+          data: nullHist.concat(bullPath),
+          borderColor: '#1B4D3E',
+          borderWidth: 2,
+          pointRadius: 0,
+          fill: false,
+          tension: 0.3,
+          spanGaps: false
+        },
+        {
+          label: 'Bull Band',
+          data: nullHist.concat(bullUpper),
+          borderColor: 'transparent',
+          backgroundColor: 'rgba(27,77,62,0.08)',
+          fill: '+1',
+          pointRadius: 0,
+          tension: 0.3
+        },
+        {
+          label: 'Bull Band Low',
+          data: nullHist.concat(bullLower),
+          borderColor: 'transparent',
+          pointRadius: 0,
+          fill: false,
+          tension: 0.3
+        },
+        {
+          label: 'Base ($85)',
+          data: nullHist.concat(basePath),
+          borderColor: '#2C5F8A',
+          borderWidth: 2,
+          borderDash: [6,3],
+          pointRadius: 0,
+          fill: false,
+          tension: 0.3,
+          spanGaps: false
+        },
+        {
+          label: 'Base Band',
+          data: nullHist.concat(baseUpper),
+          borderColor: 'transparent',
+          backgroundColor: 'rgba(44,95,138,0.08)',
+          fill: '+1',
+          pointRadius: 0,
+          tension: 0.3
+        },
+        {
+          label: 'Base Band Low',
+          data: nullHist.concat(baseLower),
+          borderColor: 'transparent',
+          pointRadius: 0,
+          fill: false,
+          tension: 0.3
+        },
+        {
+          label: 'Bear ($65)',
+          data: nullHist.concat(bearPath),
+          borderColor: '#9E2B25',
+          borderWidth: 2,
+          pointRadius: 0,
+          fill: false,
+          tension: 0.3,
+          spanGaps: false
+        },
+        {
+          label: 'Bear Band',
+          data: nullHist.concat(bearUpper),
+          borderColor: 'transparent',
+          backgroundColor: 'rgba(158,43,37,0.08)',
+          fill: '+1',
+          pointRadius: 0,
+          tension: 0.3
+        },
+        {
+          label: 'Bear Band Low',
+          data: nullHist.concat(bearLower),
+          borderColor: 'transparent',
+          pointRadius: 0,
+          fill: false,
+          tension: 0.3
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: {mode:'index',intersect:false},
+      plugins: {
+        legend: {
+          labels: {
+            color:'#5C5C5C',
+            font:{size:11},
+            usePointStyle:true,
+            pointStyle:'line',
+            padding:16,
+            filter: function(item) {
+              return !item.text.includes('Band');
+            }
+          }
+        },
+        tooltip: {
+          backgroundColor:'#FFFFFF',
+          titleColor:'#1A1A1A',
+          bodyColor:'#5C5C5C',
+          borderColor:'#E5E2DB',
+          borderWidth:1,
+          filter: function(item) {
+            return !item.dataset.label.includes('Band');
+          },
+          callbacks: {
+            label: function(ctx) {
+              if (ctx.raw == null) return null;
+              return ctx.dataset.label + ': $' + ctx.raw.toFixed(2);
+            }
+          }
+        },
+        annotation: {
+          annotations: {
+            forecastLine: {
+              type: 'line',
+              xMin: splitIdx - 1,
+              xMax: splitIdx - 1,
+              borderColor: 'rgba(0,0,0,0.2)',
+              borderWidth: 1,
+              borderDash: [4,4]
+            },
+            forecastLabel: {
+              type: 'label',
+              xValue: splitIdx - 1,
+              yValue: 55,
+              content: ['Forecast','Start'],
+              color: '#8A8A8A',
+              font: {size: 10},
+              textAlign: 'center'
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          ticks: {
+            color:'#8A8A8A',
+            font:{size:10},
+            maxTicksLimit: 10,
+            callback: function(val) {
+              var d = this.getLabelForValue(val);
+              return d ? d.substring(0,7) : '';
+            }
+          },
+          grid:{color:'#F2F0EB'}
+        },
+        y: {
+          ticks: {
+            color:'#8A8A8A',
+            font:{size:10},
+            callback: function(v){return '$'+v}
+          },
+          grid:{color:'#F2F0EB'}
+        }
+      }
+    }
+  });
+}
+
+function buildSupplyChart() {
+  var ctx = document.getElementById('supplyChart').getContext('2d');
+  
+  var labels = [
+    'Pre-War Supply',
+    'Hormuz Lost',
+    'SPR Releases',
+    'Non-OPEC Growth',
+    'Pipeline Reroutes',
+    'Net Available Supply',
+    'Global Demand',
+    'DEFICIT'
+  ];
+  
+  var values = [106.9, -11.1, 2.0, 1.5, 1.5, 100.8, 104.9, 4.1];
+  var bgColors = [
+    '#1B4D3E',
+    '#9E2B25',
+    'rgba(27,77,62,0.4)',
+    'rgba(27,77,62,0.4)',
+    'rgba(27,77,62,0.4)',
+    '#B8360E',
+    'transparent',
+    '#9E2B25'
+  ];
+  var borderColors = [
+    '#1B4D3E',
+    '#9E2B25',
+    'rgba(27,77,62,0.6)',
+    'rgba(27,77,62,0.6)',
+    'rgba(27,77,62,0.6)',
+    '#B8360E',
+    '#5C5C5C',
+    '#9E2B25'
+  ];
+  var borderWidths = [0, 0, 0, 0, 0, 0, 2, 2];
+  
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: labels,
+      datasets: [{
+        data: values,
+        backgroundColor: bgColors,
+        borderColor: borderColors,
+        borderWidth: borderWidths,
+        borderRadius: 2,
+        barThickness: 28
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: '#FFFFFF',
+          titleColor: '#1A1A1A',
+          bodyColor: '#5C5C5C',
+          borderColor: '#E5E2DB',
+          borderWidth: 1,
+          callbacks: {
+            label: function(ctx) {
+              var v = ctx.raw;
+              var sign = v > 0 ? '+' : '';
+              if (ctx.dataIndex === 0 || ctx.dataIndex === 5 || ctx.dataIndex === 6) sign = '';
+              return sign + v.toFixed(1) + 'M bpd';
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          ticks: {
+            color: '#8A8A8A',
+            font: { size: 10 },
+            callback: function(v) { return v + 'M'; }
+          },
+          grid: { color: '#F2F0EB' },
+          min: -15,
+          max: 115
+        },
+        y: {
+          ticks: {
+            color: function(ctx) {
+              var idx = ctx.index;
+              if (idx === 7) return '#9E2B25';
+              if (idx === 1) return '#9E2B25';
+              return '#1A1A1A';
+            },
+            font: function(ctx) {
+              return { size: ctx.index === 7 ? 12 : 11, weight: ctx.index === 7 ? '700' : '500' };
+            }
+          },
+          grid: { display: false }
+        }
+      }
+    },
+    plugins: [{
+      afterDraw: function(chart) {
+        var ctx2 = chart.ctx;
+        chart.data.datasets[0].data.forEach(function(val, idx) {
+          var meta = chart.getDatasetMeta(0);
+          var bar = meta.data[idx];
+          if (!bar) return;
+          var x, y;
+          if (idx === 7) {
+            x = bar.x + 8;
+            y = bar.y;
+            ctx2.save();
+            ctx2.fillStyle = '#9E2B25';
+            ctx2.font = "bold 13px 'Source Sans 3',system-ui,sans-serif";
+            ctx2.textAlign = 'left';
+            ctx2.textBaseline = 'middle';
+            ctx2.fillText('\u22124.1M bpd DEFICIT', x, y);
+            ctx2.restore();
+          } else {
+            x = bar.x + 6;
+            y = bar.y;
+            ctx2.save();
+            ctx2.fillStyle = '#5C5C5C';
+            ctx2.font = "10px 'Source Sans 3',system-ui,sans-serif";
+            ctx2.textAlign = 'left';
+            ctx2.textBaseline = 'middle';
+            var label = Math.abs(val).toFixed(1) + 'M';
+            ctx2.fillText(label, x, y);
+            ctx2.restore();
+          }
+        });
+      }
+    }]
+  });
+}
+
+function buildDonutChart() {
+  var ctx = document.getElementById('donutChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: ['LNG (30%)', 'XOM (25%)', 'COP (25%)', 'JETS Short (20%)'],
+      datasets: [{
+        data: [30, 25, 25, 20],
+        backgroundColor: ['#1B4D3E', '#2C5F8A', '#C4956A', '#9E2B25'],
+        borderColor: '#FFFFFF',
+        borderWidth: 3,
+        hoverOffset: 6
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      cutout: '62%',
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: {
+            color: '#5C5C5C',
+            font: { size: 11 },
+            padding: 12,
+            usePointStyle: true,
+            pointStyle: 'circle'
+          }
+        },
+        tooltip: {
+          backgroundColor: '#FFFFFF',
+          titleColor: '#1A1A1A',
+          bodyColor: '#5C5C5C',
+          borderColor: '#E5E2DB',
+          borderWidth: 1,
+          callbacks: {
+            label: function(ctx) {
+              return ctx.label + ': ' + ctx.raw + '%';
+            }
+          }
+        }
+      }
+    }
+  });
+}
+
+function initApp() {
+  if (_appInit) return;
+  _appInit = true;
+  
+  try { buildHeatmap(); } catch(e) { console.error('Heatmap error:', e); }
+  try { buildOilChart(); } catch(e) { console.error('Oil chart error:', e); }
+  try { buildSectorChart(); } catch(e) { console.error('Sector chart error:', e); }
+  try { buildPredictionChart(); } catch(e) { console.error('Prediction chart error:', e); }
+  try { buildSupplyChart(); } catch(e) { console.error('Supply chart error:', e); }
+  try { buildDonutChart(); } catch(e) { console.error('Donut chart error:', e); }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initApp);
+} else {
+  initApp();
+}
+setTimeout(initApp, 2000);
+</script>
+</body>
+</html>
